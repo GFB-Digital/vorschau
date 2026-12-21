@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de" class="startseite">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050403">
+  <meta name="color-scheme" content="dark">
+  <title>Juwelier Muster, Schmuck und Anfertigung nach Wunsch (Entwurf)</title>
+  <meta name="description" content="Entwurf einer Juwelier-Website: Ringe, Halsketten, Armbänder, Ohrringe und Schmuck nach Wunsch.">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="bilder/favicon.svg">
+  <link rel="preload" href="schriften/faculty-glyphic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vor dem ersten Bild: Kann der Browser den 3D-Ring zeigen? Wenn nicht, bleibt das
+       Ersatzbild mit den Kategorie-Knöpfen sichtbar. Läuft das Intro, sind die
+       Bedienelemente bis zu seinem Ende verborgen (höchstens 6 s, falls das Laden hängt). -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      // Kommt der Besuch über einen Seitenwechsel? Dann deckt die Überblendung zuerst alles ab (main.js).
+      try {
+        if (sessionStorage.getItem('juwelier:uebergang')) {
+          sessionStorage.removeItem('juwelier:uebergang');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            h.classList.add('uebergang-rein');
+            setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500);
+          }
+        }
+      } catch (e) {}
+      var webgl = false;
+      try {
+        var c = document.createElement('canvas');
+        var gl = c.getContext('webgl2') || c.getContext('webgl');
+        webgl = !!gl;
+        var aus = gl && gl.getExtension('WEBGL_lose_context');
+        if (aus) aus.loseContext();
+      } catch (e) {}
+      var importmap = window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap');
+      if (!webgl || !importmap) return;
+      h.classList.add('webgl');
+      // Intro bei jedem Aufruf der Startseite (Wunsch des Nutzers, 15.12.), außer bei reduzierter Bewegung
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        h.classList.add('intro-laeuft');
+        setTimeout(function () { if (!h.dataset.ring) h.classList.remove('intro-laeuft'); }, 6000);
+      }
+    })();
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js" } }
+  </script>
+  <!-- 3D-Ring früh laden (nach der Import-Map, sonst greift sie nicht): die Module werden parallel geholt, nicht erst nacheinander -->
+  <link rel="modulepreload" href="vendor/three/three.module.js">
+  <link rel="modulepreload" href="vendor/three/three.core.js">
+  <link rel="modulepreload" href="js/ring.js">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- Kopf: Schriftzug und Menüknopf (der Knopf erscheint nur mit JavaScript) -->
+  <header class="kopf" data-intro>
+    <div class="container kopf-inhalt">
+      <a href="index.html" class="logo" aria-label="Juwelier Muster, zur Startseite" aria-current="page">Juwelier Muster</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vollbild-Menü (gleich auf allen Seiten) -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Hauptmenü">
+        <ul class="menue-liste" role="list">
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html">Ohrringe</a></li>
+          <li><a href="anfertigung.html">Anfertigung</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main">
+
+      <!-- ===== Hero: der Ring als Drehrad (Markup unverändert für ring.js; Links zeigen auf die Seiten) ===== -->
+      <section class="hero" id="start" data-ring="gross" aria-labelledby="hero-titel">
+        <h1 id="hero-titel" class="visually-hidden">Juwelier Muster: Schmuck und Anfertigung nach Wunsch</h1>
+        <div class="hero-inhalt">
+
+          <!-- 3D-Bühne: das Canvas setzt ring.js hier ein -->
+          <div id="ring-buehne" class="ring-buehne" role="group" tabindex="0"
+               aria-roledescription="Drehrad" aria-describedby="ring-hilfe"
+               aria-label="Schmuck-Kategorien">
+            <p id="ring-hilfe" class="visually-hidden">Mit den Pfeiltasten links und rechts die Kategorie wählen, die Eingabetaste öffnet sie.</p>
+          </div>
+
+          <!-- Ersatz ohne WebGL oder ohne JavaScript: Bild und normale Links -->
+          <div class="ring-ersatz">
+            <img src="bilder/ring-ersatz.svg" alt="" width="1000" height="700" class="ring-ersatz-bild">
+            <nav aria-label="Kategorien">
+              <ul class="ersatz-liste" role="list">
+                <li><a class="knopf knopf-leise" href="ringe.html">Ringe</a></li>
+                <li><a class="knopf knopf-leise" href="halsketten.html">Halsketten</a></li>
+                <li><a class="knopf knopf-leise" href="armbaender.html">Armbänder</a></li>
+                <li><a class="knopf knopf-leise" href="ohrringe.html">Ohrringe</a></li>
+                <li><a class="knopf knopf-leise" href="anfertigung.html">Anfertigung nach Wunsch</a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <!-- Bedienung des Drehrads: Klick/Tippen links oder rechts auf den Ring dreht,
+               der Link darunter führt zum Abschnitt. Die zwei Knöpfe sind nur für Tastatur
+               und Screenreader gedacht und erscheinen erst, wenn sie den Fokus haben. -->
+          <div class="ring-steuerung">
+            <a id="ring-link" class="ring-link" href="ringe.html" data-intro><span id="ring-link-text">Ringe entdecken</span> <span class="ring-link-pfeil" aria-hidden="true">→</span></a>
+            <p id="ring-hinweis" class="ring-hinweis" data-intro>Klicke links oder rechts auf den Ring</p>
+            <div class="ring-tastatur">
+              <button type="button" id="ring-zurueck" class="knopf knopf-leise nur-fokus" aria-controls="ring-buehne">Vorherige Kategorie</button>
+              <button type="button" id="ring-weiter" class="knopf knopf-leise nur-fokus" aria-controls="ring-buehne">Nächste Kategorie</button>
+            </div>
+            <p id="ring-ansage" class="visually-hidden" aria-live="polite"></p>
+          </div>
+
+          <p class="scroll-hinweis" data-intro aria-hidden="true">Scrollen</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Schmale Fußzeile: die Startseite scrollt nicht -->
+    <footer class="fuss-schmal" data-intro>
+      <div class="container fuss-schmal-inhalt">
+        <p>Entwurf von GFB-Digital. „Juwelier Muster“ ist ein Platzhalter-Name.</p>
+        <nav aria-label="Rechtliches">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript bleibt sie unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Eigener Cursor (nur mit Maus, erscheint per JavaScript) -->
+  <div class="cursor" aria-hidden="true" hidden><div class="cursor-kreis"></div></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/ring.js" onerror="document.documentElement.classList.remove('webgl','intro-laeuft')"></script>
+</body>
+</html>

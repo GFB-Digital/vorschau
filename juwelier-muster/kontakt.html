@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050403">
+  <meta name="color-scheme" content="dark">
+  <title>Kontakt, Juwelier Muster (Entwurf)</title>
+  <meta name="description" content="Entwurf einer Juwelier-Website: Besuch, Öffnungszeiten und Kontakt.">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="bilder/favicon.svg">
+  <link rel="preload" href="schriften/faculty-glyphic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vor dem ersten Bild: JavaScript da? Kommt der Besuch über einen Seitenwechsel (Überblendung)? -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        if (sessionStorage.getItem('juwelier:uebergang')) {
+          sessionStorage.removeItem('juwelier:uebergang');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            h.classList.add('uebergang-rein');
+            setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500); // falls GSAP nicht lädt
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- Kopf: Schriftzug und Menüknopf (der Knopf erscheint nur mit JavaScript) -->
+  <header class="kopf">
+    <div class="container kopf-inhalt">
+      <a href="index.html" class="logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vollbild-Menü (gleich auf allen Seiten) -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Hauptmenü">
+        <ul class="menue-liste" role="list">
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html">Ohrringe</a></li>
+          <li><a href="anfertigung.html">Anfertigung</a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main">
+
+      <!-- ===== Marke (Platzhalter) ===== -->
+      <section class="seiten-kopf marke" aria-labelledby="seiten-titel">
+        <div class="container raster">
+          <h1 id="seiten-titel" class="seiten-titel marke-kopf" data-reveal="zeilen">Kontakt</h1>
+          <p class="marke-titel" data-reveal="zeilen">Schmuck, der bleibt. Beratung, die sich Zeit nimmt.</p>
+          <div class="marke-text">
+            <p class="lead" data-reveal="fade">Hier stellt sich das Geschäft vor: seine Geschichte, die Werkstatt und die Menschen dahinter.</p>
+            <p class="entwurf-hinweis" data-reveal="fade">Platzhalter. Den Text schreiben wir gemeinsam mit dem Juwelier. Bis dahin steht hier nichts Erfundenes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Besuch und Kontakt (alles Platzhalter) ===== -->
+      <section class="abschnitt besuch" id="besuch" aria-labelledby="besuch-titel">
+        <div class="container raster">
+          <h2 id="besuch-titel" data-reveal="zeilen">Besuch und Kontakt</h2>
+          <div class="besuch-spalte">
+            <h3>Adresse</h3>
+            <address>
+              Juwelier Muster<br>
+              <span class="platzhalter">[Straße und Hausnummer]</span><br>
+              <span class="platzhalter">[Postleitzahl und Ort]</span>
+            </address>
+          </div>
+          <div class="besuch-spalte">
+            <h3>Öffnungszeiten</h3>
+            <p><span class="platzhalter">[Tage und Uhrzeiten]</span></p>
+          </div>
+          <div class="besuch-spalte">
+            <h3>Kontakt</h3>
+            <p>Telefon: <span class="platzhalter">[Telefonnummer]</span><br>
+               E-Mail: <span class="platzhalter">[E-Mail-Adresse]</span></p>
+          </div>
+          <p class="entwurf-hinweis besuch-hinweis">Alle Angaben in eckigen Klammern sind Platzhalter und kommen vom Juwelier.</p>
+        </div>
+      </section>
+
+      <!-- ===== Aufruf: Anfertigung ===== -->
+      <section class="abschnitt aufruf" aria-labelledby="aufruf-titel">
+        <div class="container aufruf-inhalt">
+          <h2 id="aufruf-titel" data-reveal="zeilen">Ein Schmuckstück nach Ihren Vorstellungen?</h2>
+          <p data-reveal="fade"><a class="knopf" href="anfertigung.html">Anfertigung anfragen</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <div class="container raster fuss-raster">
+        <a href="index.html" class="logo fuss-logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+        <nav class="fuss-spalte" aria-label="Schmuck">
+          <a href="ringe.html">Ringe</a>
+          <a href="halsketten.html">Halsketten</a>
+          <a href="armbaender.html">Armbänder</a>
+          <a href="ohrringe.html">Ohrringe</a>
+          <a href="anfertigung.html">Anfertigung</a>
+        </nav>
+        <nav class="fuss-spalte" aria-label="Kontakt und Rechtliches">
+          <a href="kontakt.html" aria-current="page">Kontakt</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <p class="fuss-zeile">Entwurf von GFB-Digital. „Juwelier Muster“ ist ein Platzhalter-Name, kein echtes Geschäft.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript bleibt sie unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Eigener Cursor (nur mit Maus, erscheint per JavaScript) -->
+  <div class="cursor" aria-hidden="true" hidden><div class="cursor-kreis"></div></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

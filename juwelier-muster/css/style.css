@@ -1,0 +1,423 @@
+/* Hallmark · shape: Drehrad (Startseite) und Produkt-Bühnen (Kategorie-Seiten) (custom) · genre: editorial · theme: custom (vom Plan vorgegeben) · job: visit · idea: "Der Ring ist das Menü: man dreht ihn wie ein Rad durch die fünf Kategorien" · vibe: "schwarzer Samt, warmes Gold, ruhige Serifen"
+ * paper: oklch(8.5% 0.004 75) · accent: oklch(79% 0.115 83) · display: Faculty Glyphic · body: Scoutie Sans · hero: 3D-Goldring als Drehrad auf Schwarz, Intro wie das GIF „Goldring in eleganter Drehung“: frontal heran, elegant auf die Kante gekippt, reines Schwarz · nav: Schriftzug + Menüknopf, Vollbild-Overlay · footer: Schriftzug über zwei Linkspalten · imagery: berechnete SVG-Platzhalter (Gold auf Schwarz) bis Fotos kommen · signature: der Goldring mit fünf eingravierten Kategorien, der sich als Drehrad bedienen lässt
+ * axes: dark/roman-serif/warm · posture: Restrained · contrast: pass · fold: pass · deal: manual · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, ohne echte Fotos tragen abstrakte SVG-Platzhalter die Kategorien; Bildunterschriften sagen das offen */
+/* Bewusste Abweichungen von Hallmark-Regeln, vom Plan bzw. vom Nutzer vorgegeben (offen für die Abnahme):
+ * 44b: keine sichtbare Hero-Überschrift, der Ring mit Kategorie-Link ist der Hero (h1 nur für Screenreader).
+ * 63: Pfeil im Ring-Link („Ringe entdecken →“), ausdrücklicher Nutzerwunsch; als eigenes aria-hidden-Zeichen. */
+/* Hallmark · waive 80 · bilder/*.svg sind berechnete Platzhalter mit Bildunterschrift „Platzhalter für ein Foto“ · Auftrag: keine KI-Bilder, Fotos vom Kunden fehlen noch */
+
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ===== Schriften (lokal im Ordner /schriften, SIL-Lizenz liegt bei): Faculty Glyphic für Überschriften,
+   Logo, Kategorienamen und Ring-Gravur, Scoutie Sans für Fließtext, Formulare und Bedienung. Teilmengen latin + latin-ext. ===== */
+@font-face { font-family: "Faculty Glyphic"; src: url("../schriften/faculty-glyphic-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Faculty Glyphic"; src: url("../schriften/faculty-glyphic-latin-ext-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Scoutie Sans"; src: url("../schriften/scoutie-sans-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Scoutie Sans"; src: url("../schriften/scoutie-sans-latin-ext-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Scoutie Sans"; src: url("../schriften/scoutie-sans-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Scoutie Sans"; src: url("../schriften/scoutie-sans-latin-ext-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Scoutie Sans"; src: url("../schriften/scoutie-sans-latin-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Scoutie Sans"; src: url("../schriften/scoutie-sans-latin-ext-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+:root { --kopf-hoehe: 76px; }
+
+/* ===== Grundlagen ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
+html.lenis { scroll-behavior: auto; }
+html.menue-offen { overflow: clip; }
+body { line-height: 1.6; font-weight: 400; }
+h1, h2, h3 { font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.18; color: var(--color-ink); }
+h2 { font-size: var(--text-section); max-width: 22ch; }
+h3 { font-size: var(--text-title); line-height: 1.25; }
+.lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink); max-width: 40ch; }
+a { text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+a, button { -webkit-tap-highlight-color: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+.raster { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.js .nur-ohne-js { display: none; }
+
+.skip {
+  position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink);
+}
+.skip:focus-visible { top: var(--space-md); }
+
+/* ===== Knöpfe: ein Hauptknopf (Gold), dazu runde Pfeile und eine leise Variante ===== */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 52px; padding: 0 var(--space-xl);
+  border: 1px solid var(--color-accent); border-radius: var(--radius-pill);
+  background: var(--color-accent); color: var(--color-accent-ink);
+  font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.knopf:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-accent-ink); }
+.knopf:active { background: var(--color-accent-tief); border-color: var(--color-accent-tief); }
+.knopf:focus-visible { outline-offset: 4px; }
+.knopf:disabled { cursor: not-allowed; background: transparent; border-color: var(--color-rule-stark); color: var(--color-muted); }
+.knopf-leise { background: transparent; color: var(--color-ink); border-color: var(--color-rule-stark); }
+.knopf-leise:hover { background: transparent; border-color: var(--color-accent); color: var(--color-accent); }
+
+.rund-knopf {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 1px solid var(--color-rule-stark); border-radius: 50%;
+  background: transparent; color: var(--color-ink); cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.rund-knopf:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.rund-knopf:active { background: color-mix(in oklab, var(--color-accent) 14%, transparent); }
+.rund-knopf:disabled { cursor: not-allowed; background: transparent; border-color: var(--color-rule); color: color-mix(in oklab, var(--color-muted) 55%, transparent); }
+
+/* ===== Kopf ===== */
+.kopf {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); height: var(--kopf-hoehe);
+  display: flex; align-items: center;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 88%, transparent), transparent);
+}
+.kopf { transition: background-color var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out); }
+.gescrollt .kopf { background: var(--color-paper); box-shadow: 0 1px 0 var(--color-rule); } /* deckend: nichts scheint durch */
+.menue-offen .kopf { z-index: calc(var(--z-modal) + 1); background: none; box-shadow: none; }
+.kopf-inhalt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.logo {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font: var(--display-weight) var(--text-lg)/1 var(--font-display); letter-spacing: 0.08em; color: var(--color-ink); text-decoration: none;
+}
+.logo:hover { color: var(--color-accent); }
+.menue-knopf {
+  display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: 0 var(--space-xs);
+  background: none; border: 0; color: var(--color-ink); cursor: pointer; font-size: var(--text-sm);
+  transition: color var(--dur-short) var(--ease-out);
+}
+.menue-knopf:hover { color: var(--color-accent); }
+.menue-knopf-linien { position: relative; width: 28px; height: 8px; border-block: 1px solid currentColor; transition: transform var(--dur-long) var(--ease-out); }
+.menue-knopf[aria-expanded="true"] .menue-knopf-linien { transform: scaleY(0.15); }
+
+/* ===== Vollbild-Menü ===== */
+.menue {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  background: var(--color-paper-2); color: var(--color-ink); overflow-y: auto; overscroll-behavior: contain;
+}
+.menue-inhalt { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2xl); padding-block: calc(var(--kopf-hoehe) + var(--space-xl)) var(--space-xl); }
+.menue-liste { list-style: none; margin: 0; padding: 0; }
+.menue-liste li { overflow: clip; }
+.menue-liste a {
+  display: block; padding-block: var(--space-2xs);
+  font: var(--display-weight) clamp(1.75rem, 3vw + 0.9rem, 3.5rem)/1.2 var(--font-display); letter-spacing: var(--tracking-display);
+  text-decoration: none; color: var(--color-ink);
+}
+.menue-liste a:hover, .menue-liste a[aria-current="page"] { color: var(--color-accent); }
+.menue-fuss a[aria-current="page"] { color: var(--color-ink); }
+.menue-fuss { display: flex; flex-wrap: wrap; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.menue-fuss a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ===== Hero mit Ring ===== */
+/* Reines Schwarz wie im GIF-Vorbild; unten weich in die Seitenfarbe */
+.hero { position: relative; height: 100svh; min-height: 560px; background: linear-gradient(#000 82%, var(--color-paper)); color: var(--color-ink); overflow: clip; isolation: isolate; }
+/* Ring, Link und Hinweis bilden eine Gruppe, die senkrecht in der Mitte steht. Die Bühne
+   wächst mit, ist aber höchstens 96vw hoch: Auf dem Handy im Hochformat gibt es sonst viel
+   leeren Raum über und unter dem Ring. Der Scroll-Hinweis sitzt unabhängig davon unten. */
+.hero-inhalt {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: var(--kopf-hoehe) 0 calc(var(--space-3xl) + env(safe-area-inset-bottom)); transform-origin: 50% 45%;
+}
+.ring-buehne { position: relative; flex: 1 1 auto; min-height: 0; max-height: 96vw; width: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.ring-buehne.am-ring { cursor: pointer; }   /* nur in der Ring-Zone (ring.js): links/rechts klicken */
+.ring-buehne.zieht { cursor: grabbing; }
+.ring-buehne:focus-visible { outline-offset: -12px; }
+.ring-buehne canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+
+.ring-steuerung { position: relative; flex: none; display: grid; justify-items: center; gap: var(--space-sm); padding-inline: var(--gutter); text-align: center; }
+/* Kategorie als Link: führt zum Abschnitt */
+.ring-link {
+  display: inline-flex; align-items: baseline; gap: 0.35em; min-height: 48px; padding-inline: var(--space-xs);
+  font: var(--display-weight) clamp(1.375rem, 1.8vw + 0.8rem, 2.5rem)/1.2 var(--font-display); letter-spacing: var(--tracking-display);
+  white-space: nowrap; color: var(--color-ink); text-decoration: none;
+}
+#ring-link-text { display: inline-block; }
+.ring-link-pfeil { font-family: var(--font-body); font-size: 0.55em; color: var(--color-accent); transition: transform var(--dur-long) var(--ease-out); }
+.ring-link:hover { color: var(--color-accent); }
+.ring-link:hover .ring-link-pfeil { transform: translateX(6px); }
+.ring-link:active { color: var(--color-accent-tief); }
+.ring-hinweis, .scroll-hinweis { font-size: var(--text-xs); color: var(--color-muted); }
+/* Vorführung nach dem ersten Intro (ring.js): Hinweis kurz groß und hell, danach wieder dezent */
+.ring-hinweis { transition: font-size 0.6s var(--ease-out), color 0.6s var(--ease-out), text-shadow 0.6s var(--ease-out); }
+.ring-hinweis.vorfuehrung { font-size: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem); color: var(--color-ink); text-shadow: 0 0 18px oklch(79% 0.115 83 / 0.45); }
+/* Mit 3D-Ring: Die Bühne füllt den ganzen Hero, damit der Ring nie angeschnitten wird (auch als
+   großes „O“ im Intro). ring.js setzt --ring-unten (Unterkante des liegenden Rings + Abstand);
+   Link und Hinweis stehen direkt darunter. */
+.webgl .ring-buehne { position: absolute; inset: 0; max-height: none; }
+.webgl .ring-steuerung { position: absolute; inset-inline: 0; top: var(--ring-unten, 62%); }
+/* Nur für Tastatur und Screenreader: unsichtbar, bis sie den Fokus haben */
+.ring-tastatur { position: absolute; inset: auto 0 100% 0; display: flex; justify-content: center; gap: var(--space-sm); padding-bottom: var(--space-sm); pointer-events: none; }
+.nur-fokus:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.nur-fokus:focus-visible { pointer-events: auto; background: var(--color-paper); }
+.scroll-hinweis { position: absolute; left: 0; right: 0; bottom: max(var(--space-lg), env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: var(--space-xs); }
+.scroll-hinweis::after { content: ""; width: 1px; height: 28px; background: linear-gradient(var(--color-muted), transparent); }
+
+/* Ohne WebGL / ohne JavaScript: Ersatzbild und normale Links */
+.ring-ersatz { display: grid; justify-items: center; gap: var(--space-lg); padding-inline: var(--gutter); }
+.ring-ersatz-bild { width: min(560px, 80vmin); height: auto; -webkit-mask-image: radial-gradient(closest-side, var(--color-paper) 65%, transparent); mask-image: radial-gradient(closest-side, var(--color-paper) 65%, transparent); }
+.ersatz-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }
+.ersatz-liste .knopf { padding-inline: var(--space-lg); }
+.webgl .ring-ersatz { display: none; }
+html:not(.webgl) .ring-buehne, html:not(.webgl) .ring-steuerung, html:not(.webgl) .scroll-hinweis { display: none; }
+/* Während des Intros: nur Schwarz und Ring, Bedienung kommt am Ende */
+.intro-laeuft [data-intro], .intro-laeuft .ring-buehne canvas { opacity: 0; visibility: hidden; }
+
+/* ===== Kleiner Ring: Navigation oben auf den Kategorie-Seiten (ring.js, Plan Nachtrag 8) ===== */
+/* Lage und Höhe der Bühne teilen sich beide Seiten: Die Startseite rechnet daraus das Ziel des
+   Schrumpfens (ring.js, kleinMasse()). Nicht fixiert: scrollt mit der Seite weg. */
+:root { --ring-klein-oben: var(--kopf-hoehe); --ring-klein-hoehe: clamp(130px, 6vw + 70px, 200px); }
+/* ganze Pixel: Das Canvas hat ganze Bildpunkte, sonst wird es um Bruchteile gestreckt (Standbild-Abgleich) */
+@supports (height: round(1.5px, 1px)) { :root { --ring-klein-hoehe: round(clamp(130px, 6vw + 70px, 200px), 1px); } }
+.ring-klein { position: relative; padding-top: var(--ring-klein-oben); }
+.ring-klein .ring-buehne { flex: none; height: var(--ring-klein-hoehe); max-height: none; }
+.webgl .ring-klein .ring-buehne { position: relative; inset: auto; }
+.webgl .ring-klein .ring-steuerung { position: relative; top: auto; margin-top: calc(-1 * var(--space-lg)); } /* näher an den Ring: die Bühne hält oben und unten Platz für den Lichtschein */
+.ring-klein .ring-link { font-size: clamp(1.125rem, 0.6vw + 0.95rem, 1.5rem); }
+.ring-klein .ring-link.ist-hier { color: var(--color-muted); }
+.ring-klein .ring-link.ist-hier .ring-link-pfeil { display: none; }
+/* Ohne WebGL oder ohne JavaScript: schlichte Textnavigation */
+.ring-klein-ersatz { list-style: none; margin: 0; padding: var(--space-md) var(--gutter) 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-lg); }
+.ring-klein-ersatz a { min-height: 44px; display: inline-flex; align-items: center; font: var(--display-weight) var(--text-lg)/1.2 var(--font-display); color: var(--color-ink-2); text-decoration: none; }
+.ring-klein-ersatz a:hover, .ring-klein-ersatz a[aria-current="page"] { color: var(--color-accent); }
+.webgl .ring-klein:not(.ohne-3d) .ring-klein-ersatz { display: none; }
+.ring-klein.ohne-3d .ring-buehne, .ring-klein.ohne-3d .ring-steuerung { display: none; }
+.ring-klein + .seiten-kopf { padding-top: var(--space-xl); }
+/* ===== Ring-Übergang Startseite → Kategorie-Seite (Plan, Nachtrag 11) =====
+   Standbild (<img>, Kopf-Skript): steht ab dem ersten Bild genau dort, wo ring.js den kleinen Ring zeichnet
+   (Ringmitte in der Fenstermitte 50vw bzw. Bühnenmitte, Versatz pixelgenau als Inline-Stil), bis zum
+   ersten eigenen Bild. Die 2D-Kopie des großen Rings (.ring-kopie) trägt auf der Startseite denselben Namen:
+   Der Browser morpht Lage und Größe (Cross-Document View Transition). Andere Seitenwechsel überspringen
+   den Morph (pageswap/pagereveal) und behalten die Überblendung aus main.js. */
+@view-transition { navigation: auto; }
+.ring-standbild { position: absolute; left: 50vw; top: 50%; max-width: none; pointer-events: none; view-transition-name: ring; }
+.ring-buehne .ring-kopie { inset: auto; view-transition-name: ring; pointer-events: none; }
+::view-transition-group(ring) { animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-old(ring), ::view-transition-new(ring) { height: 100%; animation-duration: 0.8s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+/* Startseite während des Schrumpfens: Schwarz wird zur Seitenfarbe der Kategorie-Seiten */
+.startseite.ring-wechsel .hero, .startseite.ring-wechsel .fuss-schmal { background-color: var(--color-paper); transition: background-color 0.8s var(--ease-out); }
+
+/* ===== Abschnitte ===== */
+.abschnitt { padding-top: var(--section-gap); }
+.entwurf-hinweis { font-size: var(--text-sm); color: var(--color-entwurf); max-width: 46ch; }
+.platzhalter { color: var(--color-entwurf); border-bottom: 1px dashed currentColor; }
+
+.marke-kopf { grid-column: 1 / -1; margin-bottom: var(--space-2xl); }
+.marke-titel { grid-column: 1 / span 8; font: var(--display-weight) var(--text-display-s)/1.18 var(--font-display); letter-spacing: var(--tracking-display); max-width: 26ch; }
+.marke-text { grid-column: 9 / -1; align-self: end; display: grid; gap: var(--space-md); }
+
+/* Kategorie-Text */
+.kategorie-text { display: grid; gap: var(--space-md); align-content: start; }
+
+/* Bilder: Rahmen schneidet, Bild darin ist höher (Platz für die Parallaxe) */
+.bild { margin: 0; display: grid; gap: var(--space-sm); align-content: start; }
+.bild-rahmen { position: relative; overflow: clip; background: var(--color-paper-2); }
+.bild-hoch .bild-rahmen { aspect-ratio: 4 / 5; }
+.bild-quer .bild-rahmen { aspect-ratio: 3 / 2; }
+.bild-rahmen img { position: absolute; inset: 0 0 auto; width: 100%; height: 125%; object-fit: cover; }
+.mit-effekten .bild-rahmen img { will-change: transform; }
+figcaption { font-size: var(--text-xs); color: var(--color-muted); }
+
+/* Paar-Anordnung: Hochformat links, Text rechts, Querformat darunter rechts */
+.kategorie-paar .raster { row-gap: var(--space-2xl); align-items: start; }
+.kategorie-paar .bild-hoch { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+.kategorie-paar .kategorie-text { grid-column: 7 / -1; grid-row: 1; padding-top: var(--space-3xl); }
+.kategorie-paar .bild-quer { grid-column: 7 / -1; grid-row: 2; }
+.kategorie-gespiegelt .bild-hoch { grid-column: 8 / -1; }
+.kategorie-gespiegelt .kategorie-text, .kategorie-gespiegelt .bild-quer { grid-column: 1 / span 6; }
+
+/* Aufruf am Seitenende: „Anfertigung anfragen“ */
+.aufruf-inhalt { display: grid; justify-items: start; gap: var(--space-lg); padding-top: var(--space-2xl); border-top: 1px solid var(--color-rule); }
+
+/* Anfertigung: Ablauf und Formular */
+.anfertigung-kopf { grid-column: 1 / span 8; display: grid; gap: var(--space-lg); }
+.ablauf {
+  grid-column: 1 / -1; list-style: none; margin: var(--space-3xl) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns);
+}
+.ablauf li { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-stark); }
+.ablauf-nr { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); color: var(--color-accent); }
+.ablauf p { color: var(--color-ink-2); }
+
+.anfrage-text { grid-column: 1 / span 4; margin-top: var(--section-gap-s); display: grid; gap: var(--space-md); align-content: start; }
+.anfrage-titel { font-size: var(--text-display-s); }
+.entwurf-box { padding: var(--space-md); border: 1px dashed var(--color-entwurf); color: var(--color-ink-2); font-size: var(--text-sm); }
+.entwurf-box strong { color: var(--color-entwurf); font-weight: 500; }
+
+.formular { grid-column: 6 / -1; margin-top: var(--section-gap-s); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.feld { display: grid; gap: var(--space-xs); align-content: start; }
+.feld-breit { grid-column: 1 / -1; }
+.feld label { font-size: var(--text-sm); color: var(--color-ink-2); }
+.optional { color: var(--color-muted); }
+.feld input:not([type="checkbox"]), .feld select, .feld textarea {
+  width: 100%; min-height: 52px; padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-rule-stark); border-radius: var(--radius-input);
+  background: var(--color-paper-2); color: var(--color-ink);
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.feld textarea { resize: vertical; min-height: 140px; }
+.feld input:hover, .feld select:hover, .feld textarea:hover { border-color: var(--color-muted); }
+.feld input:focus-visible, .feld select:focus-visible, .feld textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; border-color: var(--color-focus); }
+.feld [aria-invalid="true"] { border-color: var(--color-error); }
+.auswahl { position: relative; }
+.auswahl select { appearance: none; padding-right: var(--space-2xl); cursor: pointer; }
+.auswahl::after {
+  content: ""; position: absolute; right: var(--space-md); top: 50%; width: 9px; height: 9px;
+  border-right: 1.5px solid var(--color-ink-2); border-bottom: 1.5px solid var(--color-ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+.feld-haken { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--space-sm); }
+.feld-haken input { width: 22px; height: 22px; margin: var(--space-3xs) 0 0; accent-color: var(--color-accent); cursor: pointer; }
+.feld-haken label { color: var(--color-ink-2); }
+.feld-haken .feld-fehler { grid-column: 2; }
+.feld-fehler { font-size: var(--text-sm); color: var(--color-error); }
+.formular-ende { display: grid; justify-items: start; gap: var(--space-md); }
+.formular-status { font-size: var(--text-sm); }
+.formular-status[data-art="fehler"] { color: var(--color-error); }
+.formular-status[data-art="ok"] { color: var(--color-success); }
+.nur-ohne-js { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Besuch */
+.besuch .raster { row-gap: var(--space-xl); }
+.besuch h2 { grid-column: 1 / -1; }
+.besuch-spalte { grid-column: span 4; display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-stark); }
+.besuch-spalte h3 { font-size: var(--text-xl); }
+address { font-style: normal; }
+.besuch-hinweis { grid-column: 1 / -1; }
+
+/* ===== Unterseiten: Seitenanfang unter dem festen Kopf ===== */
+.seiten-kopf { padding-top: calc(var(--kopf-hoehe) + var(--space-2xl)); }
+.seiten-titel { font-size: var(--text-display); max-width: 18ch; }
+
+/* ===== Produkt-Bühne (Kategorie-Seiten; produkt.js + vitrine.js) ===== */
+.produkt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm) var(--space-xl); margin-bottom: var(--space-xl); }
+.produkt { --buehne-hoehe: clamp(360px, 62svh, 680px); display: grid; gap: var(--space-md); }
+/* Spur: seitlich scrollend mit Einrasten. Ohne JavaScript wird hier einfach gewischt bzw. gescrollt. */
+.produkt-spur {
+  display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: var(--color-rule-stark) transparent;
+}
+.mit-steuerung .produkt-spur { scrollbar-width: none; } /* mit Pfeilen und Zähler braucht es keine Leiste */
+.mit-steuerung .produkt-spur::-webkit-scrollbar { display: none; }
+.produkt-spur:focus-visible { outline-offset: -3px; }
+.produkt-folie { position: relative; flex: 0 0 100%; height: var(--buehne-hoehe); margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.produkt-foto img, .produkt-ersatz img { width: 100%; height: 100%; object-fit: contain; background: var(--color-paper); pointer-events: none; -webkit-user-select: none; user-select: none; }
+.produkt-ersatz { position: absolute; inset: 0; margin: 0; }
+/* Sichtbarer Hinweis: noch kein echtes Foto */
+.foto-folgt {
+  position: absolute; left: 50%; bottom: var(--space-lg); translate: -50% 0;
+  padding: var(--space-2xs) var(--space-md); border: 1px dashed var(--color-entwurf); border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-paper) 80%, transparent); color: var(--color-ink-2); font-size: var(--text-xs); white-space: nowrap;
+}
+/* 3D-Bühne: mit WebGL das Canvas, sonst (oder bei Fehler: .ohne-3d) das Ersatzbild */
+.produkt-buehne {
+  position: absolute; inset: 0; isolation: isolate;
+  touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab;
+}
+.produkt-buehne::before { /* warmer Schein hinter dem Stück, wie beim Ring */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 46% at 50% 50%, var(--color-glanz), var(--color-glanz-aussen) 100%);
+}
+.produkt-buehne.zieht { cursor: grabbing; }
+.produkt-buehne:focus-visible { outline-offset: -2px; }
+.produkt-buehne canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent);
+  mask-image: radial-gradient(closest-side, #000 82%, transparent);
+}
+html:not(.webgl) .produkt-buehne, .produkt.ohne-3d .produkt-buehne { display: none; }
+.webgl .produkt:not(.ohne-3d) .produkt-ersatz { display: none; }
+/* Leiste unter der Bühne: Kennung · Pfeile mit Zähler · Bedienhinweis */
+.produkt-leiste { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-xs) var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); }
+.produkt-hinweis { justify-self: end; text-align: right; transition: opacity var(--dur-long) var(--ease-out); }
+.produkt-hinweis.benutzt, .produkt:not(.auf-3d) .produkt-hinweis, html:not(.webgl) .produkt-hinweis, .produkt.ohne-3d .produkt-hinweis { opacity: 0; }
+.produkt-steuerung { display: flex; align-items: center; gap: var(--space-md); }
+.produkt-zaehler { min-width: 4.5ch; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+
+/* ===== Fuß ===== */
+.fuss { margin-top: var(--section-gap); padding-block: var(--space-3xl) var(--space-xl); border-top: 1px solid var(--color-rule); }
+.fuss-raster { row-gap: var(--space-xl); }
+.fuss-logo { grid-column: 1 / span 6; font-size: var(--text-display-s); align-self: start; }
+.fuss-spalte { grid-column: span 3; display: grid; gap: var(--space-2xs); align-content: start; }
+.fuss-spalte a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: var(--color-ink-2); }
+.fuss-spalte a:hover { color: var(--color-accent); }
+.fuss-spalte a[aria-current="page"] { color: var(--color-accent); }
+.fuss-zeile { grid-column: 1 / -1; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); color: var(--color-muted); }
+
+/* ===== Startseite: nur der Ring, kein Scrollen; schmale Fußzeile unten ===== */
+html.startseite { overflow: hidden; }
+.startseite .seite { height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.startseite main { min-height: 0; }
+.startseite .hero { height: 100%; min-height: 0; background: #000; }
+.startseite .hero-inhalt { padding-bottom: var(--space-md); }
+.startseite .scroll-hinweis { display: none; }   /* Element bleibt im Hero-Markup (ring.js), wird hier nicht gebraucht */
+.fuss-schmal { background: #000; padding-block: var(--space-xs) max(var(--space-xs), env(safe-area-inset-bottom)); font-size: var(--text-xs); color: var(--color-muted); }
+.fuss-schmal-inhalt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-lg); }
+.fuss-schmal nav { display: flex; gap: var(--space-lg); }
+.fuss-schmal a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.fuss-schmal a:hover { color: var(--color-accent); }
+
+/* ===== Seitenwechsel: Überblendung (main.js). Ohne JavaScript unsichtbar ===== */
+.uebergang {
+  position: fixed; inset: 0; z-index: calc(var(--z-modal) + 50); pointer-events: none;
+  background: var(--color-paper-3); clip-path: inset(100% 0% 0% 0%);
+}
+.uebergang-rein .uebergang { clip-path: inset(0% 0% 0% 0%); }
+
+/* ===== Eigener Cursor (nur Maus) ===== */
+.cursor { position: fixed; left: 0; top: 0; z-index: var(--z-tooltip); pointer-events: none; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.cursor.sichtbar { opacity: 1; }
+.cursor-kreis {
+  width: 32px; height: 32px; translate: -50% -50%; border: 1px solid var(--color-accent); border-radius: 50%;
+  transition: transform var(--dur-long) var(--ease-out), background-color var(--dur-long) var(--ease-out);
+}
+.cursor.gross .cursor-kreis { transform: scale(2.2); background: color-mix(in oklab, var(--color-accent) 10%, transparent); }
+
+/* ===== Rechtstexte (Impressum, Datenschutz) ===== */
+.rechtstext { padding-top: calc(var(--kopf-hoehe) + var(--space-2xl)); }
+.rechtstext-inhalt { max-width: 860px; display: grid; gap: var(--space-md); }
+.rechtstext h1 { font-size: var(--text-display-s); margin-bottom: var(--space-md); }
+.rechtstext h2 { font-size: var(--text-2xl); max-width: none; margin-top: var(--space-xl); }
+.rechtstext ul, .rechtstext ol { margin: 0; padding-left: 1.25em; display: grid; gap: var(--space-2xs); max-width: 65ch; }
+.rechtstext-hinweis { padding: var(--space-md); border: 1px dashed var(--color-entwurf); font-size: var(--text-sm); color: var(--color-ink-2); }
+.rechtstext-hinweis strong { color: var(--color-entwurf); font-weight: 500; }
+.inhalt-liste { padding: var(--space-lg); background: var(--color-paper-2); }
+.klein { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ===== Schmale Bildschirme ===== */
+@media (max-width: 60rem) {
+  .produkt { --buehne-hoehe: min(108vw, 62svh); }
+  .produkt-leiste { grid-template-columns: 1fr auto; }
+  .produkt-kennung { grid-column: 1 / -1; grid-row: 2; }
+  .produkt-hinweis { grid-column: 1; grid-row: 1; justify-self: start; text-align: left; }
+  .marke-titel, .marke-text, .anfertigung-kopf, .anfrage-text, .formular { grid-column: 1 / -1; }
+  .marke-text { margin-top: var(--space-xl); }
+  .kategorie-paar .raster { row-gap: var(--space-xl); }
+  .kategorie-paar .bild-hoch, .kategorie-paar .kategorie-text, .kategorie-paar .bild-quer,
+  .kategorie-gespiegelt .bild-hoch, .kategorie-gespiegelt .kategorie-text, .kategorie-gespiegelt .bild-quer { grid-column: 1 / -1; grid-row: auto; padding-top: 0; }
+  .kategorie-paar .bild-hoch { width: min(100%, 460px); }
+  .kategorie-paar .kategorie-text { order: -1; }
+  .ablauf { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .anfrage-text { margin-top: var(--space-3xl); }
+  .formular { margin-top: var(--space-xl); }
+  .besuch-spalte { grid-column: 1 / -1; }
+  .fuss-logo { grid-column: 1 / -1; }
+  .fuss-spalte { grid-column: span 6; }
+}
+@media (max-width: 40rem) {
+  :root { --kopf-hoehe: 64px; }
+  .ablauf { grid-template-columns: minmax(0, 1fr); }
+  .formular { grid-template-columns: minmax(0, 1fr); }
+  .seiten-kopf { padding-top: calc(var(--kopf-hoehe) + var(--space-lg)); }
+  .produkt-kopf { margin-bottom: var(--space-md); }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050403">
+  <meta name="color-scheme" content="dark">
+  <title>Impressum, Juwelier Muster (Entwurf)</title>
+  <meta name="description" content="Anbieterkennzeichnung (Muster für den Entwurf).">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="bilder/favicon.svg">
+  <link rel="preload" href="schriften/faculty-glyphic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vor dem ersten Bild: JavaScript da? Kommt der Besuch über einen Seitenwechsel (Überblendung)? -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        if (sessionStorage.getItem('juwelier:uebergang')) {
+          sessionStorage.removeItem('juwelier:uebergang');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            h.classList.add('uebergang-rein');
+            setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500); // falls GSAP nicht lädt
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- Kopf: Schriftzug und Menüknopf (der Knopf erscheint nur mit JavaScript) -->
+  <header class="kopf">
+    <div class="container kopf-inhalt">
+      <a href="index.html" class="logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vollbild-Menü (gleich auf allen Seiten) -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Hauptmenü">
+        <ul class="menue-liste" role="list">
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html">Ohrringe</a></li>
+          <li><a href="anfertigung.html">Anfertigung</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="impressum.html" aria-current="page">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main" class="rechtstext">
+      <div class="container rechtstext-inhalt">
+
+        <!--
+          MUSTERTEXT für den Entwurf. Keine Rechtsberatung.
+          Vor einer Veröffentlichung muss das Geschäft bzw. eine fachkundige Stelle
+          (z. B. Kammer, Anwalt) den Text prüfen und alle [Platzhalter] ausfüllen.
+        -->
+        <p class="rechtstext-hinweis">
+          <strong>Entwurf, keine Rechtsberatung:</strong> Dieser Text ist ein Muster und muss vor der
+          Veröffentlichung rechtlich geprüft werden. Angaben in [eckigen Klammern] sind Platzhalter.
+        </p>
+
+        <h1>Impressum</h1>
+
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <address>
+          [Name der Inhaberin oder des Inhabers bzw. der Firma und Rechtsform]<br>
+          [Straße und Hausnummer]<br>
+          [Postleitzahl und Ort]
+        </address>
+
+        <h2>Vertreten durch</h2>
+        <p>[Name der vertretungsberechtigten Person, falls eine Gesellschaft]</p>
+
+        <h2>Kontakt</h2>
+        <address>
+          Telefon: [Telefonnummer]<br>
+          E-Mail: [E-Mail-Adresse]
+        </address>
+
+        <h2>Registereintrag</h2>
+        <p>[Registergericht und Registernummer, falls im Handelsregister eingetragen]</p>
+
+        <h2>Umsatzsteuer</h2>
+        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: [USt-IdNr., falls vorhanden]</p>
+
+        <h2>Berufsrechtliche Angaben</h2>
+        <p>[Falls zutreffend, z. B. bei einer Goldschmiede-Werkstatt: Berufsbezeichnung, Staat der Verleihung,
+          zuständige Kammer, Eintragung in die Handwerksrolle und berufsrechtliche Regelungen.]</p>
+
+        <h2>Verbraucherstreitbeilegung</h2>
+        <p>[Mit dem Geschäft klären, ob es an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+          teilnimmt, und den passenden Satz hier einsetzen.]</p>
+
+        <p class="klein">Stand: Dezember 2026 (Entwurf)</p>
+
+        <p><a href="index.html" class="knopf knopf-leise">Zurück zur Startseite</a></p>
+      </div>
+    </main>
+
+    <footer class="fuss">
+      <div class="container raster fuss-raster">
+        <a href="index.html" class="logo fuss-logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+        <nav class="fuss-spalte" aria-label="Schmuck">
+          <a href="ringe.html">Ringe</a>
+          <a href="halsketten.html">Halsketten</a>
+          <a href="armbaender.html">Armbänder</a>
+          <a href="ohrringe.html">Ohrringe</a>
+          <a href="anfertigung.html">Anfertigung</a>
+        </nav>
+        <nav class="fuss-spalte" aria-label="Kontakt und Rechtliches">
+          <a href="kontakt.html">Kontakt</a>
+          <a href="impressum.html" aria-current="page">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <p class="fuss-zeile">Entwurf von GFB-Digital. „Juwelier Muster“ ist ein Platzhalter-Name, kein echtes Geschäft.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript bleibt sie unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Eigener Cursor (nur mit Maus, erscheint per JavaScript) -->
+  <div class="cursor" aria-hidden="true" hidden><div class="cursor-kreis"></div></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

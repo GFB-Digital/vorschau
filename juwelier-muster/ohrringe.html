@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050403">
+  <meta name="color-scheme" content="dark">
+  <title>Ohrringe, Juwelier Muster (Entwurf)</title>
+  <meta name="description" content="Entwurf einer Juwelier-Website: Ohrringe. Stecker, Creolen und Ohrhänger.">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="bilder/favicon.svg">
+  <link rel="preload" href="schriften/faculty-glyphic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vor dem ersten Bild: JavaScript da? Kommt der Besuch über einen Seitenwechsel (Überblendung)?
+       Kann der Browser 3D zeigen? Wenn nicht, bleibt das Ersatzbild sichtbar. -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        var u = sessionStorage.getItem('juwelier:uebergang');
+        if (u) {
+          sessionStorage.removeItem('juwelier:uebergang');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (u === 'ring') {
+              // Von der Startseite: Der Ring ist schon hierher geschrumpft, keine Überblendung (Nachtrag 8).
+              // Bis ring.js zeichnet, steht ein Standbild des Rings an seiner Stelle (CSS .uebergang-ring).
+              // Nachtrag 11: Das Standbild (<img id="ring-standbild">, siehe Bühne) trägt den Namen „ring“ für
+              // den Morph; ring.js tauscht es erst nach dem Morph (window.ringUebergang) gegen den Canvas.
+              h.classList.add('uebergang-ring');
+              window.ringStandbild = JSON.parse(sessionStorage.getItem('juwelier:ringbild') || 'null');
+              window.ringUebergang = new Promise(function (fertig) {
+                if (!('PageRevealEvent' in window)) { fertig(); return; }
+                addEventListener('pagereveal', function (e) {
+                  if (e.viewTransition) e.viewTransition.finished.then(fertig, fertig); else fertig();
+                }, { once: true });
+              });
+              setTimeout(function () { h.classList.remove('uebergang-ring'); }, 4000); // falls ring.js nicht lädt
+            } else {
+              h.classList.add('uebergang-rein');
+              setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500); // falls GSAP nicht lädt
+            }
+          }
+        }
+        sessionStorage.removeItem('juwelier:ringbild');
+      } catch (e) {}
+      // Morph nur beim Ring-Übergang (Nachtrag 11); jeder andere Seitenwechsel ohne View Transition
+      addEventListener('pagereveal', function (e) {
+        if (e.viewTransition && !h.classList.contains('uebergang-ring')) e.viewTransition.skipTransition();
+      });
+      var webgl = false;
+      try {
+        var c = document.createElement('canvas');
+        var gl = c.getContext('webgl2') || c.getContext('webgl');
+        webgl = !!gl;
+        var aus = gl && gl.getExtension('WEBGL_lose_context');
+        if (aus) aus.loseContext();
+      } catch (e) {}
+      var importmap = window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap');
+      if (webgl && importmap) h.classList.add('webgl');
+    })();
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js" } }
+  </script>
+  <!-- 3D früh laden (nach der Import-Map, sonst greift sie nicht) -->
+  <link rel="modulepreload" href="vendor/three/three.module.js">
+  <link rel="modulepreload" href="vendor/three/three.core.js">
+  <link rel="modulepreload" href="js/ring.js">
+  <link rel="expect" href="#ring-standbild" blocking="render"><!-- View Transition: Standbild ist beim ersten Bild da -->
+</head>
+<body data-kategorie="ohrringe">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- Kopf: Schriftzug und Menüknopf (der Knopf erscheint nur mit JavaScript) -->
+  <header class="kopf">
+    <div class="container kopf-inhalt">
+      <a href="index.html" class="logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vollbild-Menü (gleich auf allen Seiten) -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Hauptmenü">
+        <ul class="menue-liste" role="list">
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html" aria-current="page">Ohrringe</a></li>
+          <li><a href="anfertigung.html">Anfertigung</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main">
+
+      <!-- ===== Kleiner Ring: Navigation zwischen den Kategorien (ring.js, Plan Nachtrag 8). Nicht fixiert ===== -->
+      <nav class="ring-klein" data-ring="klein" data-kategorie="ohrringe" aria-label="Schmuck-Kategorien">
+        <!-- 3D-Bühne: das Canvas setzt ring.js hier ein, sobald der Ring ins Bild kommt -->
+        <div id="ring-buehne" class="ring-buehne" role="group" tabindex="0"
+             aria-roledescription="Drehrad" aria-describedby="ring-hilfe" aria-label="Kategorie wählen">
+          <p id="ring-hilfe" class="visually-hidden">Mit den Pfeiltasten links und rechts die Kategorie wählen, die Eingabetaste öffnet sie.</p>
+          <!-- Standbild beim Übergang von der Startseite (Nachtrag 11), pixelgenau an der Stelle des kleinen Rings -->
+          <img id="ring-standbild" class="ring-standbild" alt="" hidden>
+          <script>
+            (function (i, s) {
+              if (!s || !document.documentElement.classList.contains('uebergang-ring')) { i.remove(); return; }
+              i.src = s.src;
+              i.style.cssText = 'width:' + s.b + 'px;height:' + s.h + 'px;margin-left:' + s.x + 'px;margin-top:' + s.y + 'px';
+              i.hidden = false;
+            })(document.getElementById('ring-standbild'), window.ringStandbild);
+          </script>
+        </div>
+        <!-- Drehen wechselt nur das Wort; der Link darunter führt zur Kategorie (auf der eigenen: kein Link) -->
+        <div class="ring-steuerung">
+          <a id="ring-link" class="ring-link ist-hier"><span id="ring-link-text">Ohrringe · diese Seite</span> <span class="ring-link-pfeil" aria-hidden="true">→</span></a>
+          <div class="ring-tastatur">
+            <button type="button" id="ring-zurueck" class="knopf knopf-leise nur-fokus" aria-controls="ring-buehne">Vorherige Kategorie</button>
+            <button type="button" id="ring-weiter" class="knopf knopf-leise nur-fokus" aria-controls="ring-buehne">Nächste Kategorie</button>
+          </div>
+          <p id="ring-ansage" class="visually-hidden" aria-live="polite"></p>
+        </div>
+        <!-- Ohne WebGL oder ohne JavaScript: schlichte Textnavigation -->
+        <ul class="ring-klein-ersatz" role="list">
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html" aria-current="page">Ohrringe</a></li>
+          <li><a href="anfertigung.html">Anfertigung</a></li>
+        </ul>
+      </nav>
+
+      <!-- ===== Produkt-Bühne: Folie 1 = 3D-Beispielstück (produkt.js + vitrine.js), dann Fotos ===== -->
+      <section class="seiten-kopf produkt-abschnitt" aria-labelledby="seiten-titel">
+        <div class="container produkt-kopf">
+          <h1 id="seiten-titel" class="seiten-titel" data-reveal="zeilen">Ohrringe</h1>
+          <p class="lead" data-reveal="fade">Stecker, Creolen und Ohrhänger.</p>
+        </div>
+
+        <div class="container">
+          <div class="produkt" data-stueck="ohrringe" role="region" aria-roledescription="Karussell" aria-label="Ohrhänger mit Brillanten, Paar: 3D-Modell und Fotos">
+            <!-- Ohne JavaScript: seitlich scrollbar. Mit JavaScript: Pfeile, Wischen, Tastatur ← → -->
+            <div class="produkt-spur" tabindex="0" aria-label="Ansichten, seitlich scrollbar" data-lenis-prevent-horizontal>
+              <div class="produkt-folie produkt-folie-3d" role="group" aria-roledescription="Folie" aria-label="1 von 4: 3D-Modell">
+                <!-- 3D-Bühne: das Canvas setzt vitrine.js hier ein -->
+                <div id="produkt-buehne" class="produkt-buehne" tabindex="0"
+                     aria-label="Ohrhänger mit Brillanten, Paar: Beispielstück in 3D" aria-describedby="produkt-hilfe">
+                  <p id="produkt-hilfe" class="visually-hidden">Ziehen dreht das Stück. Tippen stellt scharf. Pfeiltasten hoch und runter drehen, die Eingabetaste stellt auf den Stein scharf, Escape zeigt wieder das ganze Stück. Pfeiltasten links und rechts wechseln die Ansicht.</p>
+                </div>
+                <!-- Ersatz ohne WebGL oder ohne JavaScript -->
+                <figure class="produkt-ersatz">
+                  <img src="bilder/ohrringe-1.svg" alt="Platzhalter-Grafik: Ohrhänger" width="800" height="1000" draggable="false">
+                  <figcaption class="foto-folgt">Beispielstück (3D nur mit JavaScript und WebGL)</figcaption>
+                </figure>
+              </div>
+              <figure class="produkt-folie produkt-foto" role="group" aria-roledescription="Folie" aria-label="2 von 4: Foto">
+                <img src="bilder/ohrringe-2.svg" alt="Platzhalter-Grafik: Creolen" width="1200" height="800" loading="lazy" draggable="false">
+                <figcaption class="foto-folgt">Foto folgt</figcaption>
+              </figure>
+              <figure class="produkt-folie produkt-foto" role="group" aria-roledescription="Folie" aria-label="3 von 4: Foto">
+                <img src="bilder/ohrringe-1.svg" alt="Platzhalter-Grafik: Ohrhänger" width="800" height="1000" loading="lazy" draggable="false">
+                <figcaption class="foto-folgt">Foto folgt</figcaption>
+              </figure>
+              <figure class="produkt-folie produkt-foto" role="group" aria-roledescription="Folie" aria-label="4 von 4: Foto">
+                <img src="bilder/foto-folgt.svg" alt="Platzhalter-Grafik: Detailansicht" width="1200" height="800" loading="lazy" draggable="false">
+                <figcaption class="foto-folgt">Foto folgt</figcaption>
+              </figure>
+            </div>
+
+            <div class="produkt-leiste">
+              <p class="produkt-kennung">Beispielstück, 3D-Darstellung. Kein Produkt des Juweliers.</p>
+              <div class="produkt-steuerung" hidden>
+                <button type="button" class="rund-knopf" data-produkt="zurueck" aria-label="Vorherige Ansicht">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+                <p class="produkt-zaehler" aria-live="polite"><span class="produkt-nr">1</span> / 4<span class="visually-hidden" data-produkt="art">: 3D-Modell</span></p>
+                <button type="button" class="rund-knopf" data-produkt="weiter" aria-label="Nächste Ansicht">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+              </div>
+              <p class="produkt-hinweis" id="produkt-hinweis">Ziehen zum Drehen · Tippen zum Scharfstellen</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Text und Bilder der Kategorie (Platzhalter) ===== -->
+      <section class="abschnitt kategorie kategorie-paar" aria-labelledby="sortiment-titel">
+        <div class="container raster">
+          <figure class="bild bild-hoch" data-reveal="bild">
+            <div class="bild-rahmen"><img src="bilder/ohrringe-1.svg" alt="Platzhalter-Grafik: Ohrhänger" width="800" height="1000" loading="lazy"></div>
+            <figcaption>Platzhalter für ein Foto</figcaption>
+          </figure>
+          <div class="kategorie-text">
+            <h2 id="sortiment-titel" data-reveal="zeilen">Sortiment</h2>
+            <p class="lead" data-reveal="fade">Hier stellt der Juwelier seine Ohrringe vor: Formen, Materialien und was sein Haus ausmacht.</p>
+            <p class="entwurf-hinweis" data-reveal="fade">Platzhalter. Auswahl und Beschreibung folgen vom Juwelier.</p>
+          </div>
+          <figure class="bild bild-quer" data-reveal="bild">
+            <div class="bild-rahmen"><img src="bilder/ohrringe-2.svg" alt="Platzhalter-Grafik: Creolen" width="1200" height="800" loading="lazy"></div>
+            <figcaption>Platzhalter für ein Foto</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Aufruf: Anfertigung ===== -->
+      <section class="abschnitt aufruf" aria-labelledby="aufruf-titel">
+        <div class="container aufruf-inhalt">
+          <h2 id="aufruf-titel" data-reveal="zeilen">Ohrringe nach Ihren Vorstellungen?</h2>
+          <p class="lead" data-reveal="fade">Der Juwelier fertigt Schmuck nach Ihren Wünschen. So läuft eine Anfrage ab.</p>
+          <p data-reveal="fade"><a class="knopf" href="anfertigung.html">Anfertigung anfragen</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <div class="container raster fuss-raster">
+        <a href="index.html" class="logo fuss-logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+        <nav class="fuss-spalte" aria-label="Schmuck">
+          <a href="ringe.html">Ringe</a>
+          <a href="halsketten.html">Halsketten</a>
+          <a href="armbaender.html">Armbänder</a>
+          <a href="ohrringe.html" aria-current="page">Ohrringe</a>
+          <a href="anfertigung.html">Anfertigung</a>
+        </nav>
+        <nav class="fuss-spalte" aria-label="Kontakt und Rechtliches">
+          <a href="kontakt.html">Kontakt</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <p class="fuss-zeile">Entwurf von GFB-Digital. „Juwelier Muster“ ist ein Platzhalter-Name, kein echtes Geschäft.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript bleibt sie unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Eigener Cursor (nur mit Maus, erscheint per JavaScript) -->
+  <div class="cursor" aria-hidden="true" hidden><div class="cursor-kreis"></div></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/ring.js" onerror="document.querySelector('.ring-klein').classList.add('ohne-3d')"></script>
+  <script type="module" src="js/produkt.js" onerror="document.documentElement.classList.remove('webgl')"></script>
+</body>
+</html>

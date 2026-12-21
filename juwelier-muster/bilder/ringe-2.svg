@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Platzhalter: Ringpaar">
+<title>Platzhalter: Ringpaar</title>
+<defs>
+  <radialGradient id="grund" cx="0.55" cy="0.45" r="0.75">
+    <stop offset="0" stop-color="#2a2114"/>
+    <stop offset="0.45" stop-color="#120e09"/>
+    <stop offset="1" stop-color="#060504"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7a5a22"/>
+    <stop offset="0.35" stop-color="#e9c77a"/>
+    <stop offset="0.5" stop-color="#fff1c8"/>
+    <stop offset="0.65" stop-color="#d4a94f"/>
+    <stop offset="1" stop-color="#5e4318"/>
+  </linearGradient>
+  <linearGradient id="goldMatt" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a3512"/>
+    <stop offset="0.5" stop-color="#b48a3c"/>
+    <stop offset="1" stop-color="#3a2a0e"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#grund)"/>
+<g transform="rotate(-12 520 430)">
+  <ellipse cx="520" cy="430" rx="250" ry="125" fill="none" stroke="url(#goldMatt)" stroke-width="34"/>
+  <ellipse cx="520" cy="418.1" rx="246.6" ry="118.2" fill="none" stroke="url(#gold)" stroke-width="18.7"/>
+  <path d="M 332.5 512.5 A 250 125 0 0 0 607.5 547.5" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="4.1" stroke-linecap="round"/>
+</g><g transform="rotate(18 740 380)">
+  <ellipse cx="740" cy="380" rx="190" ry="79.8" fill="none" stroke="url(#goldMatt)" stroke-width="26"/>
+  <ellipse cx="740" cy="370.9" rx="187.4" ry="74.6" fill="none" stroke="url(#gold)" stroke-width="14.3"/>
+  <path d="M 597.5 432.7 A 190 79.8 0 0 0 806.5 455" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="3.1" stroke-linecap="round"/>
+</g>
+</svg>

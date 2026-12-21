@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Platzhalter: drei Ringe">
+<title>Platzhalter: drei Ringe</title>
+<defs>
+  <radialGradient id="grund" cx="0.5" cy="0.55" r="0.75">
+    <stop offset="0" stop-color="#2a2114"/>
+    <stop offset="0.45" stop-color="#120e09"/>
+    <stop offset="1" stop-color="#060504"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7a5a22"/>
+    <stop offset="0.35" stop-color="#e9c77a"/>
+    <stop offset="0.5" stop-color="#fff1c8"/>
+    <stop offset="0.65" stop-color="#d4a94f"/>
+    <stop offset="1" stop-color="#5e4318"/>
+  </linearGradient>
+  <linearGradient id="goldMatt" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a3512"/>
+    <stop offset="0.5" stop-color="#b48a3c"/>
+    <stop offset="1" stop-color="#3a2a0e"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#grund)"/>
+<g transform="rotate(-6 420 420)">
+  <ellipse cx="420" cy="420" rx="180" ry="72" fill="none" stroke="url(#goldMatt)" stroke-width="28"/>
+  <ellipse cx="420" cy="410.2" rx="177.2" ry="66.4" fill="none" stroke="url(#gold)" stroke-width="15.4"/>
+  <path d="M 285 467.5 A 180 72 0 0 0 483 487.7" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="3.4" stroke-linecap="round"/>
+</g><g transform="rotate(4 640 420)">
+  <ellipse cx="640" cy="420" rx="180" ry="72" fill="none" stroke="url(#goldMatt)" stroke-width="28"/>
+  <ellipse cx="640" cy="410.2" rx="177.2" ry="66.4" fill="none" stroke="url(#gold)" stroke-width="15.4"/>
+  <path d="M 505 467.5 A 180 72 0 0 0 703 487.7" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="3.4" stroke-linecap="round"/>
+</g><g transform="rotate(10 860 420)">
+  <ellipse cx="860" cy="420" rx="180" ry="72" fill="none" stroke="url(#goldMatt)" stroke-width="28"/>
+  <ellipse cx="860" cy="410.2" rx="177.2" ry="66.4" fill="none" stroke="url(#gold)" stroke-width="15.4"/>
+  <path d="M 725 467.5 A 180 72 0 0 0 923 487.7" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="3.4" stroke-linecap="round"/>
+</g>
+</svg>

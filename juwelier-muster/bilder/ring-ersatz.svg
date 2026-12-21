@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Goldring in Schrägansicht (Zeichnung)">
+<title>Goldring in Schrägansicht (Zeichnung)</title>
+<defs>
+  <radialGradient id="grund" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="0" stop-color="#2a2114"/>
+    <stop offset="0.45" stop-color="#120e09"/>
+    <stop offset="1" stop-color="#060504"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7a5a22"/>
+    <stop offset="0.35" stop-color="#e9c77a"/>
+    <stop offset="0.5" stop-color="#fff1c8"/>
+    <stop offset="0.65" stop-color="#d4a94f"/>
+    <stop offset="1" stop-color="#5e4318"/>
+  </linearGradient>
+  <linearGradient id="goldMatt" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a3512"/>
+    <stop offset="0.5" stop-color="#b48a3c"/>
+    <stop offset="1" stop-color="#3a2a0e"/>
+  </linearGradient>
+</defs>
+<rect width="1000" height="700" fill="url(#grund)"/>
+<g transform="rotate(0 500 360)">
+  <ellipse cx="500" cy="360" rx="300" ry="108" fill="none" stroke="url(#goldMatt)" stroke-width="46"/>
+  <ellipse cx="500" cy="343.9" rx="295.4" ry="98.8" fill="none" stroke="url(#gold)" stroke-width="25.3"/>
+  <path d="M 275 431.3 A 300 108 0 0 0 605 461.5" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="5.5" stroke-linecap="round"/>
+</g>
+</svg>

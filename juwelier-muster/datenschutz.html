@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050403">
+  <meta name="color-scheme" content="dark">
+  <title>Datenschutzerklärung, Juwelier Muster (Entwurf)</title>
+  <meta name="description" content="Welche Daten beim Besuch dieser Website anfallen und welche Rechte Sie haben (Muster für den Entwurf).">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="bilder/favicon.svg">
+  <link rel="preload" href="schriften/faculty-glyphic-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Vor dem ersten Bild: JavaScript da? Kommt der Besuch über einen Seitenwechsel (Überblendung)? -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        if (sessionStorage.getItem('juwelier:uebergang')) {
+          sessionStorage.removeItem('juwelier:uebergang');
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            h.classList.add('uebergang-rein');
+            setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500); // falls GSAP nicht lädt
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- Kopf: Schriftzug und Menüknopf (der Knopf erscheint nur mit JavaScript) -->
+  <header class="kopf">
+    <div class="container kopf-inhalt">
+      <a href="index.html" class="logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vollbild-Menü (gleich auf allen Seiten) -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Hauptmenü">
+        <ul class="menue-liste" role="list">
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html">Ohrringe</a></li>
+          <li><a href="anfertigung.html">Anfertigung</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main" class="rechtstext">
+      <div class="container rechtstext-inhalt">
+
+        <!--
+          MUSTERTEXT für den Entwurf. Keine Rechtsberatung.
+          Vor einer Veröffentlichung müssen das Geschäft bzw. eine fachkundige Stelle
+          den Text prüfen und alle [Platzhalter] ausfüllen.
+          Wenn später Dienste dazukommen (Formular-Versand, Karte, Statistik, Videos,
+          Schriften von fremden Servern), muss dieser Text angepasst werden.
+        -->
+        <p class="rechtstext-hinweis">
+          <strong>Entwurf, keine Rechtsberatung:</strong> Dieser Text ist ein Muster und muss vor der
+          Veröffentlichung rechtlich geprüft werden. Angaben in [eckigen Klammern] sind Platzhalter.
+        </p>
+
+        <h1>Datenschutzerklärung</h1>
+        <p class="lead">
+          Hier steht verständlich, welche Daten beim Besuch dieser Website anfallen,
+          wofür sie genutzt werden und welche Rechte Sie haben.
+        </p>
+
+        <nav class="inhalt-liste" aria-label="Inhalt">
+          <p><strong>Inhalt</strong></p>
+          <ol>
+            <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+            <li><a href="#ueberblick">Das Wichtigste in Kürze</a></li>
+            <li><a href="#hosting">Hosting und Server-Logfiles</a></li>
+            <li><a href="#verschluesselung">Verschlüsselung</a></li>
+            <li><a href="#cookies">Keine Cookies, kein Tracking, keine fremden Dienste</a></li>
+            <li><a href="#anfrageformular">Anfrageformular</a></li>
+            <li><a href="#telefon-email">Kontakt per Telefon oder E-Mail</a></li>
+            <li><a href="#speicherdauer">Speicherdauer</a></li>
+            <li><a href="#rechte">Ihre Rechte</a></li>
+            <li><a href="#beschwerde">Beschwerderecht</a></li>
+            <li><a href="#aenderungen">Änderungen</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="verantwortlicher">1. Verantwortlicher</h2>
+        <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+        <address>
+          [Name der Inhaberin oder des Inhabers bzw. der Firma]<br>
+          [Straße und Hausnummer]<br>
+          [Postleitzahl und Ort]<br>
+          Telefon: [Telefonnummer]<br>
+          E-Mail: [E-Mail-Adresse]
+        </address>
+        <p>[Mit dem Geschäft klären, ob ein Datenschutzbeauftragter benannt werden muss, und den passenden Satz einsetzen.]</p>
+
+        <h2 id="ueberblick">2. Das Wichtigste in Kürze</h2>
+        <ul>
+          <li>Diese Website setzt <strong>keine Cookies</strong> und nutzt <strong>keine Analyse-, Tracking- oder Werbedienste</strong>.</li>
+          <li>Schriften, Bilder und Programmbibliotheken werden direkt von dieser Website geladen, <strong>nicht von fremden Servern</strong>.</li>
+          <li>Es sind keine Karten, Videos oder Social-Media-Knöpfe eingebunden.</li>
+          <li>Das Anfrageformular ist in diesem Entwurf ausgeschaltet: Es sendet nichts und speichert nichts.</li>
+        </ul>
+
+        <h2 id="hosting">3. Hosting und Server-Logfiles</h2>
+        <p>Diese Website wird bei folgendem Anbieter betrieben: [Name und Anschrift des Hosting-Anbieters]. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+        <p>Bei jedem Aufruf der Website speichert der Server automatisch technische Angaben, die Ihr Browser übermittelt (sogenannte Server-Logfiles):</p>
+        <ul>
+          <li>IP-Adresse des anfragenden Geräts</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>aufgerufene Seite bzw. Datei</li>
+          <li>verwendeter Browser und Betriebssystem</li>
+          <li>die Seite, von der aus Sie hierher gekommen sind (Referrer)</li>
+        </ul>
+        <p>Diese Daten sind nötig, um die Website sicher und fehlerfrei auszuliefern und Angriffe zu erkennen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website). Die Logfiles werden nach [Anzahl] Tagen gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls länger benötigt werden.</p>
+
+        <h2 id="verschluesselung">4. Verschlüsselung</h2>
+        <p>Diese Website nutzt eine TLS-Verschlüsselung. Sie erkennen sie am Schloss-Symbol in der Adresszeile. Dadurch können Daten, die Sie an uns senden, nicht von Dritten mitgelesen werden.</p>
+
+        <h2 id="cookies">5. Keine Cookies, kein Tracking, keine fremden Dienste</h2>
+        <p>Diese Website speichert keine Cookies oder ähnlichen Informationen auf Ihrem Gerät und liest auch keine aus. Es werden keine Statistik-, Analyse- oder Werbedienste eingesetzt und keine Inhalte von fremden Servern nachgeladen. Die Animationen (zum Beispiel der drehbare Ring) laufen vollständig in Ihrem Browser.</p>
+
+        <h2 id="anfrageformular">6. Anfrageformular</h2>
+        <p><strong>Stand im Entwurf:</strong> Das Formular prüft Ihre Eingaben nur in Ihrem Browser und überträgt nichts.</p>
+        <p>[Für die Veröffentlichung, sobald das Formular sendet:] Wenn Sie über das Formular eine Anfrage stellen, werden folgende Angaben verarbeitet: Name, E-Mail-Adresse, Telefonnummer (freiwillig), Art des Schmucks und Ihre Nachricht. Die Daten werden ausschließlich genutzt, um Ihre Anfrage zu bearbeiten und Ihnen zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Auftrag abzielt, sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie jederzeit für die Zukunft widerrufen können.</p>
+        <p>[Falls das Formular über einen externen Dienst versendet wird: Name, Sitz und Zweck des Dienstes nennen, Auftragsverarbeitungsvertrag abschließen und angeben, ob Daten außerhalb der EU verarbeitet werden.]</p>
+
+        <h2 id="telefon-email">7. Kontakt per Telefon oder E-Mail</h2>
+        <p>Wenn Sie anrufen oder eine E-Mail schreiben, werden die Angaben verarbeitet, die Sie dabei mitteilen (zum Beispiel Name, Telefonnummer, E-Mail-Adresse, Anliegen), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.</p>
+
+        <h2 id="speicherdauer">8. Speicherdauer</h2>
+        <p>Ihre Daten werden gelöscht, sobald sie für den Zweck nicht mehr benötigt werden, in der Regel also, wenn Ihre Anfrage abschließend erledigt ist. Kommt es zu einem Auftrag, werden Unterlagen so lange aufbewahrt, wie es gesetzlich vorgeschrieben ist. [Fristen mit der Steuerberatung des Geschäfts abstimmen.]</p>
+
+        <h2 id="rechte">9. Ihre Rechte</h2>
+        <p>Sie haben jederzeit folgende Rechte:</p>
+        <ul>
+          <li><strong>Auskunft</strong> über Ihre gespeicherten Daten (Art. 15 DSGVO)</li>
+          <li><strong>Berichtigung</strong> falscher Daten (Art. 16 DSGVO)</li>
+          <li><strong>Löschung</strong> Ihrer Daten (Art. 17 DSGVO)</li>
+          <li><strong>Einschränkung</strong> der Verarbeitung (Art. 18 DSGVO)</li>
+          <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO)</li>
+          <li><strong>Widerspruch</strong> gegen Verarbeitungen, die auf Art. 6 Abs. 1 lit. f DSGVO beruhen (Art. 21 DSGVO)</li>
+          <li><strong>Widerruf</strong> einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+        </ul>
+        <p>Für eine Anfrage genügt eine formlose Nachricht an die oben genannten Kontaktdaten.</p>
+
+        <h2 id="beschwerde">10. Beschwerderecht bei der Aufsichtsbehörde</h2>
+        <p>Wenn Sie der Meinung sind, dass die Verarbeitung Ihrer Daten gegen Datenschutzrecht verstößt, können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Zuständig ist: [Datenschutz-Aufsichtsbehörde des Bundeslandes, in dem das Geschäft sitzt, mit Anschrift].</p>
+
+        <h2 id="aenderungen">11. Änderungen dieser Datenschutzerklärung</h2>
+        <p>Diese Datenschutzerklärung wird angepasst, wenn sich die Website oder die rechtlichen Vorgaben ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+
+        <p class="klein">Stand: Dezember 2026 (Entwurf)</p>
+
+        <p><a href="index.html" class="knopf knopf-leise">Zurück zur Startseite</a></p>
+      </div>
+    </main>
+
+    <footer class="fuss">
+      <div class="container raster fuss-raster">
+        <a href="index.html" class="logo fuss-logo" aria-label="Juwelier Muster, zur Startseite">Juwelier Muster</a>
+        <nav class="fuss-spalte" aria-label="Schmuck">
+          <a href="ringe.html">Ringe</a>
+          <a href="halsketten.html">Halsketten</a>
+          <a href="armbaender.html">Armbänder</a>
+          <a href="ohrringe.html">Ohrringe</a>
+          <a href="anfertigung.html">Anfertigung</a>
+        </nav>
+        <nav class="fuss-spalte" aria-label="Kontakt und Rechtliches">
+          <a href="kontakt.html">Kontakt</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+        </nav>
+        <p class="fuss-zeile">Entwurf von GFB-Digital. „Juwelier Muster“ ist ein Platzhalter-Name, kein echtes Geschäft.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript bleibt sie unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Eigener Cursor (nur mit Maus, erscheint per JavaScript) -->
+  <div class="cursor" aria-hidden="true" hidden><div class="cursor-kreis"></div></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

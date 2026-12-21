@@ -1,0 +1,33 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.875rem; --text-sm: 0.9375rem; --text-md: clamp(1rem, 0.2vw + 0.95rem, 1.125rem); --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  /* Faculty Glyphic (Groß- und Kleinbuchstaben, nur Schnitt 400): Hierarchie über Größe und Abstand, kaum Sperrung */
+  --text-display-s: clamp(1.75rem, 1.6vw + 1.1rem, 2.75rem); --text-display: clamp(2.25rem, 3vw + 1rem, 4rem);
+  --text-section: clamp(1.875rem, 2.2vw + 1.1rem, 3.375rem); --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.625rem); --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 176px; --section-gap-l: 224px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Grund: fast Schwarz mit einem Hauch Wärme, damit das Gold nicht kalt wirkt */
+  --color-paper: oklch(8.5% 0.004 75); --color-paper-2: oklch(13% 0.008 75); --color-paper-3: oklch(18% 0.012 75);
+  /* Schrift: Elfenbein statt Weiß, blendet nicht auf Schwarz */
+  --color-ink: oklch(93% 0.02 85); --color-ink-2: oklch(84% 0.022 82); --color-muted: oklch(70% 0.02 78);
+  --color-rule: oklch(93% 0.02 85 / 0.14); --color-rule-stark: oklch(93% 0.02 85 / 0.32);
+  /* Gold: das einzige Signal der Seite (Knöpfe, Fokus, Glanz hinter dem Ring) */
+  --color-accent: oklch(79% 0.115 83); --color-accent-tief: oklch(62% 0.1 74); --color-accent-ink: oklch(12% 0.01 75);
+  --color-focus: oklch(86% 0.13 88);
+  --color-glanz: oklch(72% 0.12 80 / 0.22); --color-glanz-aussen: oklch(40% 0.06 75 / 0);
+  --color-error: oklch(72% 0.15 30); --color-success: oklch(80% 0.12 150);
+  /* Platzhalter-Markierung: gedämpftes Rot, nur für Entwurfs-Hinweise */
+  --color-entwurf: oklch(70% 0.13 30);
+
+  /* Wunsch des Nutzers (15.12.): Faculty Glyphic NUR auf dem Ring (Gravur, gesetzt in js/ring.js).
+     Alle Texte der Website, auch Überschriften, in Scoutie Sans. */
+  --font-display: "Scoutie Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-body: "Scoutie Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-outlier: var(--font-body);
+  --display-weight: 500;
+  --radius-card: 2px; --radius-input: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: 0.01em;
+}
