@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de" data-basis="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kette mit Perle, Markenname (Entwurf)</title>
+  <meta name="description" content="Kette mit Perle: Gold, eine Perle.">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="../bilder/favicon.svg">
+  <link rel="preload" href="../schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/farben-start.js"></script><!-- Farbwähler: nur im Entwurf -->
+  <script>
+    // Vor dem ersten Bild: JavaScript da? Kommt der Besuch über einen Seitenwechsel (Überblendung)?
+    (function (h) {
+      h.classList.add('js');
+      try {
+        if (!sessionStorage.getItem('schmuck:uebergang')) return;
+        sessionStorage.removeItem('schmuck:uebergang');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('uebergang-rein');
+        setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500); // falls GSAP nicht lädt
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="container kopf-inhalt">
+      <a href="../index.html" class="logo" aria-label="Markenname, zur Startseite">Markenname</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="zeile" aria-label="Hauptmenü">
+      <ul role="list">
+          <li><a href="../schmuck.html">Schmuck</a></li>
+          <li><a href="../ringe.html">Ringe</a></li>
+          <li><a href="../halsketten.html" aria-current="page">Halsketten</a></li>
+          <li><a href="../armbaender.html">Armbänder</a></li>
+          <li><a href="../ohrringe.html">Ohrringe</a></li>
+          <li><a href="../kollektionen.html">Kollektionen</a></li>
+          <li><a href="../anfertigung.html">Anfertigung</a></li>
+          <li><a href="../kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Handy: alle Punkte auf einmal -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Menü">
+        <ul class="menue-liste" role="list">
+          <li><a href="../schmuck.html">Schmuck</a></li>
+          <li><a href="../ringe.html">Ringe</a></li>
+          <li><a href="../halsketten.html" aria-current="page">Halsketten</a></li>
+          <li><a href="../armbaender.html">Armbänder</a></li>
+          <li><a href="../ohrringe.html">Ohrringe</a></li>
+          <li><a href="../kollektionen.html">Kollektionen</a></li>
+          <li><a href="../anfertigung.html">Anfertigung</a></li>
+          <li><a href="../kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="../impressum.html">Impressum</a>
+        <a href="../datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main">
+      <article class="stueck" aria-labelledby="stueck-titel">
+        <div>
+        <ul class="stueck-bilder" role="list">
+          <li><button type="button" aria-label="Kette mit Perle von vorne, groß ansehen"><img src="../bilder/stuecke/hals-perle-1.webp" alt="Kette mit Perle von vorne" width="900" height="900"></button></li>
+          <li><button type="button" aria-label="Kette mit Perle von der Seite, groß ansehen"><img src="../bilder/stuecke/hals-perle-2.webp" alt="Kette mit Perle von der Seite" width="900" height="900" loading="lazy"></button></li>
+          <li><button type="button" aria-label="Beispielfoto: Kette am Hals, groß ansehen"><img src="../bilder/getragen/hals-perle.webp" alt="Beispielfoto: Kette am Hals" width="900" height="900" loading="lazy"></button></li>
+        </ul>
+        <div class="punkte stueck-punkte"><button type="button" aria-label="Bild 1 zeigen" aria-current="true"></button><button type="button" aria-label="Bild 2 zeigen"></button><button type="button" aria-label="Bild 3 zeigen"></button></div>
+        </div>
+        <div class="stueck-text">
+          <h1 id="stueck-titel">Kette mit Perle</h1>
+          <p class="stueck-preis">Preis auf Anfrage</p>
+          <a class="knopf" href="../anfertigung.html?stueck=hals-perle#anfrage">Dieses Stück anfragen</a>
+          <dl class="angaben">
+            <div><dt>Material</dt><dd>Gold, eine Perle</dd></div>
+            
+            <div><dt>Kategorie</dt><dd><a href="../halsketten.html">Halsketten</a></dd></div>
+            <div><dt>Kollektion</dt><dd><a href="../kollektionen/perle.html">Perle</a></dd></div>
+          </dl>
+          <p class="entwurf-hinweis">Beispielstück. Das dritte Foto zeigt, wie ein getragenes Bild wirkt, und stammt von einem anderen Schmuckstück.</p>
+        </div>
+      </article>
+      <section class="reihe-abschnitt" aria-labelledby="mehr-titel">
+        <h2 id="mehr-titel" class="mitte-titel" data-reveal="zeilen">Mehr aus der Kollektion Perle</h2>
+        <ul class="gitter" role="list">
+          <li>
+            <a class="ware" href="../stuecke/hals-perlen.html">
+              <span class="ware-bild" data-reveal="ware">
+                <img src="../bilder/stuecke/hals-perlen-1.webp" alt="Perlenkette, Vorderansicht" width="800" height="800">
+                <img src="../bilder/getragen/hals-perlen.webp" alt="" width="900" height="900" loading="lazy">
+              </span>
+              <span class="ware-text"><span class="ware-name">Perlenkette</span><span class="ware-preis">Preis auf Anfrage</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="ware" href="../stuecke/arm-perlen.html">
+              <span class="ware-bild" data-reveal="ware">
+                <img src="../bilder/stuecke/arm-perlen-1.webp" alt="Perlenarmband, Vorderansicht" width="800" height="800">
+                <img src="../bilder/getragen/arm-perlen.webp" alt="" width="900" height="900" loading="lazy">
+              </span>
+              <span class="ware-text"><span class="ware-name">Perlenarmband</span><span class="ware-preis">Preis auf Anfrage</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="ware" href="../stuecke/ohr-perle.html">
+              <span class="ware-bild" data-reveal="ware">
+                <img src="../bilder/stuecke/ohr-perle-1.webp" alt="Perlenohrringe, Vorderansicht" width="800" height="800">
+                <img src="../bilder/getragen/ohr-perle.webp" alt="" width="900" height="900" loading="lazy">
+              </span>
+              <span class="ware-text"><span class="ware-name">Perlenohrringe</span><span class="ware-preis">Preis auf Anfrage</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <dialog class="lupe" aria-label="Großansicht"><img src="data:," alt=""><button type="button" class="rund-knopf" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></dialog>
+    </main>
+
+    <footer class="fuss">
+      <div class="container raster fuss-raster">
+        <a href="../index.html" class="logo fuss-logo" aria-label="Markenname, zur Startseite">Markenname</a>
+        <nav class="fuss-spalte" aria-label="Schmuck">
+          <a href="../schmuck.html">Schmuck</a>
+          <a href="../ringe.html">Ringe</a>
+          <a href="../halsketten.html" aria-current="page">Halsketten</a>
+          <a href="../armbaender.html">Armbänder</a>
+          <a href="../ohrringe.html">Ohrringe</a>
+          <a href="../kollektionen.html">Kollektionen</a>
+        </nav>
+        <nav class="fuss-spalte" aria-label="Kontakt und Rechtliches">
+          <a href="../anfertigung.html">Anfertigung</a>
+          <a href="../kontakt.html">Kontakt</a>
+          <a href="../impressum.html">Impressum</a>
+          <a href="../datenschutz.html">Datenschutz</a>
+        </nav>
+        <p class="fuss-zeile">Entwurf von GFB-Digital. Name, Schmuckstücke und Fotos sind Platzhalter.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="../vendor/gsap/gsap.min.js"></script>
+  <script defer src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="../vendor/gsap/SplitText.min.js"></script>
+  <script defer src="../vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/stueck.js"></script>
+  <script type="module" src="../js/farben.js"></script><!-- Farbwähler: nur im Entwurf -->
+</body>
+</html>

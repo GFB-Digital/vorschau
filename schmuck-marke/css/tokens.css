@@ -1,0 +1,51 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.9375rem; --text-sm: 1rem; --text-md: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem); --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(1.75rem, 1.6vw + 1.1rem, 2.75rem); --text-display: clamp(2.5rem, 3.4vw + 1rem, 4.5rem);
+  --text-section: clamp(1.875rem, 2.2vw + 1.1rem, 3.375rem); --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.625rem); --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --text-kategorie: clamp(3rem, 9.5vw, 9rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-farbe: 600ms;
+  --container: 1440px; --gutter: 48px; --gap-columns: 32px; --section-gap-s: 96px; --section-gap: 144px; --section-gap-l: 192px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Von der Palette abgeleitet: Beim Umfärben ändern sich nur die Werte unten, alles andere rechnet mit */
+  --color-ink-2: color-mix(in oklab, var(--color-ink) 84%, var(--color-paper)); --color-muted: color-mix(in oklab, var(--color-ink) 68%, var(--color-paper));
+  --color-rule: color-mix(in oklab, var(--color-ink) 16%, var(--color-paper)); --color-rule-stark: color-mix(in oklab, var(--color-ink) 42%, var(--color-paper));
+  --color-paper-3: var(--color-farbe); --color-focus: var(--color-ink);
+  --color-accent: var(--color-farbe); --color-accent-ink: var(--color-farbe-ink); --color-accent-tief: color-mix(in oklab, var(--color-farbe) 82%, var(--color-ink));
+  --color-error: #a3261c; --color-success: #1d6a42; --color-entwurf: #8a3a24;
+
+  /* Schriften: Überschrift und Logo sind umschaltbar (data-schrift), Text bleibt Scoutie Sans */
+  --font-body: "Scoutie Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Elsie Swash Caps", Georgia, serif; --display-weight: 400; --display-mass: 1;
+  --radius-card: 0; --radius-input: 0; --radius-pill: 999px;
+  --tracking-display: 0;
+}
+
+/* ===== Paletten: Silber plus eine Farbe. Hintergrund bleibt überall weiß, damit die Produktfotos passen =====
+   paper = Hintergrund · paper-2 = Silbergrau · ink = Text · farbe = Flächen und Knöpfe · farbe-ink = Text darauf
+   --bild-stoff / --stoff-ink: Der Stoff im Startbild hat dieselbe Farbe wie die Palette. */
+:root, [data-palette="mint"] {
+  --color-paper: #ffffff; --color-paper-2: #eff3f2; --color-ink: #1e2b2a; --color-farbe: #cde7dc; --color-farbe-ink: #1e2b2a;
+  --bild-stoff: url("../bilder/start/stoff-mint.webp"); --bild-stoff-hoch: url("../bilder/start/stoff-mint-hoch.webp"); --stoff-ink: #142422;
+}
+[data-palette="blau"] {
+  --color-paper: #ffffff; --color-paper-2: #eff1f5; --color-ink: #131b2e; --color-farbe: #17264c; --color-farbe-ink: #f3f6fb;
+  --bild-stoff: url("../bilder/start/stoff-blau.webp"); --bild-stoff-hoch: url("../bilder/start/stoff-blau-hoch.webp"); --stoff-ink: #ffffff;
+}
+[data-palette="gruen"] {
+  --color-paper: #ffffff; --color-paper-2: #eef2f0; --color-ink: #12211f; --color-farbe: #0f3f3b; --color-farbe-ink: #f0f6f4;
+  --bild-stoff: url("../bilder/start/stoff-gruen.webp"); --bild-stoff-hoch: url("../bilder/start/stoff-gruen-hoch.webp"); --stoff-ink: #ffffff;
+}
+[data-palette="puder"] {
+  --color-paper: #ffffff; --color-paper-2: #f6f2f1; --color-ink: #33252a; --color-farbe: #efd6d1; --color-farbe-ink: #33252a;
+  --bild-stoff: url("../bilder/start/stoff-puder.webp"); --bild-stoff-hoch: url("../bilder/start/stoff-puder-hoch.webp"); --stoff-ink: #2b1c20;
+}
+[data-palette="neutral"], [data-palette="eigene"] {
+  --color-paper: #ffffff; --color-paper-2: #f2f2f3; --color-ink: #1c1e20; --color-farbe: #dfe1e3; --color-farbe-ink: #1c1e20;
+  --bild-stoff: url("../bilder/start/stoff-neutral.webp"); --bild-stoff-hoch: url("../bilder/start/stoff-neutral-hoch.webp"); --stoff-ink: #1c1e20;
+}
+[data-schrift="bodoni"] { --font-display: "Bodoni Moda", Georgia, serif; }
+[data-schrift="cormorant"] { --font-display: "Cormorant", Georgia, serif; --display-mass: 1.12; }
+[data-schrift="scoutie"] { --font-display: var(--font-body); --display-weight: 500; --display-mass: 0.88; }

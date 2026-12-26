@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de" data-basis="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anfertigung nach Wunsch, Markenname (Entwurf)</title>
+  <meta name="description" content="Schmuck nach Wunsch: Ablauf und Anfrage.">
+  <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Suchmaschinen -->
+  <link rel="icon" type="image/svg+xml" href="bilder/favicon.svg">
+  <link rel="preload" href="schriften/scoutie-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/farben-start.js"></script><!-- Farbwähler: nur im Entwurf -->
+  <script>
+    // Vor dem ersten Bild: JavaScript da? Kommt der Besuch über einen Seitenwechsel (Überblendung)?
+    (function (h) {
+      h.classList.add('js');
+      try {
+        if (!sessionStorage.getItem('schmuck:uebergang')) return;
+        sessionStorage.removeItem('schmuck:uebergang');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('uebergang-rein');
+        setTimeout(function () { h.classList.remove('uebergang-rein'); }, 2500); // falls GSAP nicht lädt
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="container kopf-inhalt">
+      <a href="index.html" class="logo" aria-label="Markenname, zur Startseite">Markenname</a>
+      <button type="button" class="menue-knopf" aria-expanded="false" aria-controls="menue" hidden>
+        <span class="menue-knopf-text">Menü</span>
+        <span class="menue-knopf-linien" aria-hidden="true"></span>
+      </button>
+    </div>
+    <nav class="zeile" aria-label="Hauptmenü">
+      <ul role="list">
+          <li><a href="schmuck.html">Schmuck</a></li>
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html">Ohrringe</a></li>
+          <li><a href="kollektionen.html">Kollektionen</a></li>
+          <li><a href="anfertigung.html" aria-current="page">Anfertigung</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Handy: alle Punkte auf einmal -->
+  <div id="menue" class="menue" hidden>
+    <div class="container menue-inhalt">
+      <nav aria-label="Menü">
+        <ul class="menue-liste" role="list">
+          <li><a href="schmuck.html">Schmuck</a></li>
+          <li><a href="ringe.html">Ringe</a></li>
+          <li><a href="halsketten.html">Halsketten</a></li>
+          <li><a href="armbaender.html">Armbänder</a></li>
+          <li><a href="ohrringe.html">Ohrringe</a></li>
+          <li><a href="kollektionen.html">Kollektionen</a></li>
+          <li><a href="anfertigung.html" aria-current="page">Anfertigung</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="menue-fuss">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="seite">
+    <main id="main">
+
+      <!-- ===== Anfertigung nach Wunsch: Ablauf und Anfrage ===== -->
+      <section class="seiten-kopf anfertigung" id="anfertigung" aria-labelledby="anfertigung-titel">
+        <div class="container raster">
+          <div class="anfertigung-kopf">
+            <h1 id="anfertigung-titel" class="seiten-titel" data-reveal="zeilen">Anfertigung nach Wunsch</h1>
+            <p class="lead" data-reveal="fade">Ein Schmuckstück, das es nur einmal gibt. So entsteht es:</p>
+          </div>
+
+          <h2 id="ablauf-titel" class="visually-hidden">Ablauf</h2>
+          <ol class="ablauf" aria-labelledby="ablauf-titel" role="list">
+            <li data-reveal="bild"><div class="bild-rahmen"><img src="bilder/werkstatt/beratung.webp" alt="Lose Edelsteine, Lupe und Pinzette auf hellem Grund" width="900" height="1125"></div><span class="ablauf-nr" aria-hidden="true">1</span><h3>Beratung</h3><p>Sie erzählen von Anlass, Vorstellung und Rahmen.</p></li>
+            <li data-reveal="bild"><div class="bild-rahmen"><img src="bilder/werkstatt/entwurf.webp" alt="Hände halten eine Lupe über gezeichneten Schmuckentwürfen" width="900" height="1125"></div><span class="ablauf-nr" aria-hidden="true">2</span><h3>Entwurf</h3><p>Aus Ihren Ideen entsteht ein Entwurf, den Sie in Ruhe prüfen.</p></li>
+            <li data-reveal="bild"><div class="bild-rahmen"><img src="bilder/werkstatt/fertigung.webp" alt="Ein Ring wird mit der Flamme gelötet" width="900" height="1125"></div><span class="ablauf-nr" aria-hidden="true">3</span><h3>Fertigung</h3><p>Das Stück wird gefertigt. Dauer und Ablauf besprechen wir mit Ihnen.</p></li>
+            <li data-reveal="bild"><div class="bild-rahmen"><img src="bilder/werkstatt/uebergabe.webp" alt="Ein Ring wird an der Hand anprobiert" width="900" height="1125"></div><span class="ablauf-nr" aria-hidden="true">4</span><h3>Übergabe</h3><p>Sie holen Ihr Schmuckstück ab und nehmen es mit nach Hause.</p></li>
+          </ol>
+
+          <figure class="bild spiegelbild" style="grid-column: 1 / -1" data-reveal="bild">
+            <div class="bild-rahmen"><img src="bilder/start/spiegel.webp" alt="Zwei silberne Ringe spiegeln sich auf einer glatten Fläche" width="1800" height="1200" loading="lazy"></div>
+          </figure>
+
+          <div class="anfrage-text" id="anfrage">
+            <h2 class="anfrage-titel">Anfrage stellen</h2>
+            <p>Beschreiben Sie kurz, was Sie sich wünschen. Wir melden uns bei Ihnen.</p>
+            <p class="entwurf-box" role="note"><strong>Entwurf: sendet noch nicht.</strong> Das Formular prüft Ihre Eingaben, schickt aber nichts ab und speichert nichts.</p>
+          </div>
+
+          <form id="anfrage-formular" class="formular" novalidate>
+            <div class="auswahl-stueck" id="auswahl-stueck" hidden>
+              <img src="data:," alt="" width="88" height="88">
+              <p>Ihre Anfrage zu: <strong data-name></strong></p>
+              <button type="button" class="knopf knopf-leise">Entfernen</button>
+            </div>
+            <div class="feld">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-fehler">
+              <p id="f-name-fehler" class="feld-fehler" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="f-email">E-Mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-fehler">
+              <p id="f-email-fehler" class="feld-fehler" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="f-telefon">Telefon <span class="optional">(freiwillig)</span></label>
+              <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" aria-describedby="f-telefon-fehler">
+              <p id="f-telefon-fehler" class="feld-fehler" hidden></p>
+            </div>
+            <div class="feld">
+              <label for="f-art">Art des Schmucks</label>
+              <div class="auswahl">
+                <select id="f-art" name="art" required aria-describedby="f-art-fehler">
+                  <option value="">Bitte wählen</option>
+                  <option>Ring</option>
+                  <option>Halskette oder Anhänger</option>
+                  <option>Armband</option>
+                  <option>Ohrringe</option>
+                  <option>Etwas anderes</option>
+                </select>
+              </div>
+              <p id="f-art-fehler" class="feld-fehler" hidden></p>
+            </div>
+            <div class="feld feld-breit">
+              <label for="f-nachricht">Ihr Wunsch</label>
+              <textarea id="f-nachricht" name="nachricht" rows="5" required aria-describedby="f-nachricht-fehler"></textarea>
+              <p id="f-nachricht-fehler" class="feld-fehler" hidden></p>
+            </div>
+            <div class="feld feld-breit feld-haken">
+              <input id="f-einwilligung" name="einwilligung" type="checkbox" required aria-describedby="f-einwilligung-fehler">
+              <label for="f-einwilligung">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</label>
+              <p id="f-einwilligung-fehler" class="feld-fehler" hidden></p>
+            </div>
+            <div class="feld-breit formular-ende">
+              <button type="submit" class="knopf" disabled>Anfrage prüfen</button>
+              <p id="formular-status" class="formular-status" role="status"></p>
+              <p class="nur-ohne-js">Ohne JavaScript ist das Formular in diesem Entwurf ausgeschaltet.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script type="application/json" id="stuecke">{"ring-solitaer": {"name": "Ring Licht", "art": "Ring"}, "ring-siegel": {"name": "Siegelring Linie", "art": "Ring"}, "ring-knoten": {"name": "Ring Knoten", "art": "Ring"}, "ring-linie": {"name": "Bandring Linie", "art": "Ring"}, "ring-smaragd": {"name": "Ring Licht, grün", "art": "Ring"}, "ring-welle": {"name": "Ring Welle", "art": "Ring"}, "hals-licht": {"name": "Kette Licht", "art": "Halskette oder Anhänger"}, "hals-perle": {"name": "Kette mit Perle", "art": "Halskette oder Anhänger"}, "hals-welle": {"name": "Kette Welle", "art": "Halskette oder Anhänger"}, "hals-knoten": {"name": "Collier Knoten", "art": "Halskette oder Anhänger"}, "hals-linie": {"name": "Kette Linie", "art": "Halskette oder Anhänger"}, "hals-perlen": {"name": "Perlenkette", "art": "Halskette oder Anhänger"}, "arm-knoten": {"name": "Armreif Knoten", "art": "Armband"}, "arm-manschette": {"name": "Armspange Linie, breit", "art": "Armband"}, "arm-licht": {"name": "Armband Licht", "art": "Armband"}, "arm-welle": {"name": "Armreif Welle", "art": "Armband"}, "arm-perlen": {"name": "Perlenarmband", "art": "Armband"}, "arm-linie": {"name": "Armspange Linie, schmal", "art": "Armband"}, "ohr-knoten": {"name": "Creolen Knoten", "art": "Ohrringe"}, "ohr-licht": {"name": "Ohrstecker Licht", "art": "Ohrringe"}, "ohr-perle": {"name": "Perlenohrringe", "art": "Ohrringe"}, "ohr-smaragd": {"name": "Ohrhänger Licht, grün", "art": "Ohrringe"}, "ohr-welle": {"name": "Creolen Welle", "art": "Ohrringe"}, "ohr-linie": {"name": "Ohrhänger Linie", "art": "Ohrringe"}}</script>
+
+    <footer class="fuss">
+      <div class="container raster fuss-raster">
+        <a href="index.html" class="logo fuss-logo" aria-label="Markenname, zur Startseite">Markenname</a>
+        <nav class="fuss-spalte" aria-label="Schmuck">
+          <a href="schmuck.html">Schmuck</a>
+          <a href="ringe.html">Ringe</a>
+          <a href="halsketten.html">Halsketten</a>
+          <a href="armbaender.html">Armbänder</a>
+          <a href="ohrringe.html">Ohrringe</a>
+          <a href="kollektionen.html">Kollektionen</a>
+        </nav>
+        <nav class="fuss-spalte" aria-label="Kontakt und Rechtliches">
+          <a href="anfertigung.html" aria-current="page">Anfertigung</a>
+          <a href="kontakt.html">Kontakt</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <p class="fuss-zeile">Entwurf von GFB-Digital. Name, Schmuckstücke und Fotos sind Platzhalter.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Überblendung beim Seitenwechsel (main.js); ohne JavaScript unsichtbar -->
+  <div class="uebergang" aria-hidden="true"></div>
+
+  <!-- Bibliotheken (lokal, in dieser Reihenfolge), danach die eigenen Module -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/gsap/SplitText.min.js"></script>
+  <script defer src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/farben.js"></script><!-- Farbwähler: nur im Entwurf -->
+</body>
+</html>
