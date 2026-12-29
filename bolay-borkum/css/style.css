@@ -1,5 +1,5 @@
-/* Hallmark · genre: editorial · job: book · theme: custom · idea: "Die Maße beantworten die Frage, die jeder Rollstuhlfahrer zuerst stellt" · vibe: "Himmel, Backstein, gelber Strandkorb, gut lesbar" · paper: light cool · display: Atkinson Hyperlegible Next 750 · accent: Strandkorbgelb · axes: light/grotesk/warm · posture: committed (Himmelblau und Backsteinrot als Flächen, aus den Fotos) · hero: Text auf dem Himmel, Foto wächst von unten hinein · nav: Marke, drei Worte, Telefon, ohne Klappmenü · footer: eine Zeile Adresse */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: P, der Rollstuhl-Check steht deshalb direkt nach dem Haus */
+/* Hallmark · genre: editorial · job: book · theme: custom · idea: "Das Haus zeigt sich in den Farben der Insel und nennt seine Maße offen" · vibe: "Himmel, Backstein, gelber Strandkorb, gut lesbar" · paper: light cool · display: Atkinson Hyperlegible Next 750 · accent: Strandkorbgelb · axes: light/grotesk/warm · posture: committed (Himmelblau und Backsteinrot als Flächen, aus den Fotos) · hero: Text auf dem Himmel, Foto wächst von unten hinein · nav: Marke, drei Worte, Telefon, ohne Klappmenü · footer: eine Zeile Adresse */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: P, das Bad mit seinen Maßen steht deshalb direkt nach dem Haus */
 /* Hallmark · dismissed 58 · rund 220 der Wörter stehen in den zugeklappten Fragen, sie sind für Suchmaschinen und KI-Assistenten gewollt */
 @font-face {
   font-family: "Atkinson Next";
@@ -18,7 +18,6 @@
   --color-himmel: #1c4590;
   --color-himmel-tief: oklch(31% 0.1 262);
   --color-backstein: oklch(41% 0.115 31);
-  --color-backstein-tief: oklch(33% 0.095 31);
   --color-gelb: oklch(86% 0.165 89);
   --color-gelb-hell: oklch(91% 0.13 92);
   --color-auf-dunkel: oklch(98.6% 0.005 250);
@@ -117,33 +116,14 @@ figcaption { margin-top: var(--space-sm); color: var(--color-ink-2); }
 .eckdaten div:last-child { border-bottom: 1px solid var(--color-rule); }
 .eckdaten dd { margin: 0; font-weight: 700; }
 
-/* Rollstuhl-Check */
-.masse { background: var(--color-backstein); color: var(--color-auf-dunkel); padding-block: var(--space-3xl); --color-focus: var(--color-gelb); }
-.masse__raster { display: grid; gap: var(--space-xl) var(--gap-columns); }
-.masse__eingabe > p { margin-top: var(--space-md); }
-.rechner { margin-top: var(--space-xl); }
-.rechner label { display: block; font-weight: 700; }
-.rechner__felder { display: flex; align-items: center; gap: var(--space-lg); margin-top: var(--space-sm); }
-.rechner input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--color-gelb); cursor: pointer; }
-.rechner output { min-width: 4.2ch; font-size: var(--text-section); font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.urteil { min-height: 3lh; margin-top: var(--space-lg); font-size: var(--text-lg); line-height: 1.45; }
-.tuer { align-self: end; }
-.tuer__oeffnung { display: flex; justify-content: center; align-items: flex-end; height: clamp(14rem, 34vw, 24rem); border: solid var(--color-auf-dunkel); border-width: 10px 10px 0; background: var(--color-backstein-tief); }
-.tuer__stuhl { --anteil: 82.5%; display: grid; place-items: center; width: min(var(--anteil), 100%); height: 62%; background: var(--color-gelb); color: var(--color-ink); font-size: var(--text-section); font-weight: 750; font-variant-numeric: tabular-nums; }
-.tuer[data-stand="zu-breit"] .tuer__stuhl { background: var(--color-auf-dunkel); }
-.tuer__mass { margin-top: var(--space-sm); text-align: center; font-weight: 700; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { padding-bottom: var(--space-sm); text-align: left; font-weight: 700; }
 th, td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-top: 1px solid var(--color-rule); text-align: left; vertical-align: baseline; }
 tbody th { font-weight: 700; }
 thead th { font-weight: 400; color: var(--color-ink-2); }
-.masse thead th { color: inherit; }
-.masstabelle { grid-column: 1 / -1; font-size: var(--text-lg); }
-.masstabelle td { white-space: nowrap; }
-.masstabelle td:last-child { font-weight: 700; }
 
 /* Bad */
-.bad { display: grid; gap: var(--gap-columns); padding-block: var(--space-3xl) 0; }
+.bad { display: grid; gap: var(--gap-columns); }
 .bad__text > * + * { margin-top: var(--space-lg); }
 .bad__foto { aspect-ratio: 4 / 5; }
 .bad__foto img { object-position: 50% 78%; }
@@ -207,6 +187,7 @@ details p { padding-bottom: var(--space-lg); }
 .tafel, .orte { padding-block: var(--space-3xl); }
 .seite-ferienhaus-thiele .tafel { padding-top: 0; }
 .tafel > * + *, .orte > * + * { margin-top: var(--space-lg); }
+.tafel h2 { scroll-margin-top: var(--space-lg); }
 .tafel table { font-size: var(--text-lg); }
 .tafel td:nth-child(2) { font-weight: 700; }
 .seite-borkum .tafel td:nth-child(2) { font-weight: 400; }
@@ -258,7 +239,6 @@ details p { padding-bottom: var(--space-lg); }
 }
 @media (min-width: 60rem) {
   .haus { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-  .masse__raster { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .bad { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
   .raeume__raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
   .preis__raster, .schluss__raster, .insel__text { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -294,5 +274,5 @@ details p { padding-bottom: var(--space-lg); }
   :root { --color-rule: oklch(45% 0.05 260); --color-ink-2: oklch(25% 0.055 262); }
 }
 @media print {
-  .kopf nav, .knoepfe, .schluss, .rechner, .tuer { display: none; }
+  .kopf nav, .knoepfe, .schluss { display: none; }
 }

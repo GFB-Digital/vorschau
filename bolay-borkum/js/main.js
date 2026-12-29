@@ -1,35 +1,3 @@
-// Rollstuhl-Check: vergleicht die eingegebene Breite mit den Maßen im Haus. Ohne JavaScript bleibt die Tabelle stehen.
-(() => {
-  const rechner = document.querySelector('[data-rechner]');
-  if (!rechner) return;
-  const TUER = 80;
-  const regler = rechner.querySelector('input');
-  const zahl = rechner.querySelector('output');
-  const urteil = document.getElementById('urteil');
-  const tuer = document.querySelector('[data-tuer]');
-  const stuhl = tuer.querySelector('.tuer__stuhl');
-  const zeilen = [...document.querySelectorAll('[data-platz]')].map((tr) => ({ platz: +tr.dataset.platz, td: tr.insertCell() }));
-
-  const zeigen = () => {
-    const b = +regler.value;
-    const luft = TUER - b;
-    const jeSeite = String(luft / 2).replace('.', ',');
-    zahl.textContent = `${b} cm`;
-    regler.setAttribute('aria-valuetext', `${b} Zentimeter`);
-    tuer.querySelector('[data-stuhl]').textContent = `${b} cm`;
-    stuhl.style.setProperty('--anteil', `${(b / TUER) * 100}%`);
-    tuer.dataset.stand = luft > 0 ? 'passt' : 'zu-breit';
-    if (luft >= 10) urteil.textContent = `Ja. An einer 80 cm breiten Tür bleiben ${jeSeite} cm auf jeder Seite.`;
-    else if (luft > 0) urteil.textContent = `Es wird knapp: nur ${jeSeite} cm auf jeder Seite. Rufen Sie uns vor der Buchung bitte an.`;
-    else urteil.textContent = 'Nein, die Türen sind für diese Breite zu schmal. Rufen Sie uns gern an.';
-    zeilen.forEach(({ platz, td }) => { td.textContent = platz > b ? `${platz - b} cm` : 'zu schmal'; });
-  };
-  document.querySelector('[data-spalte]').hidden = false;
-  rechner.hidden = tuer.hidden = false;
-  regler.addEventListener('input', zeigen);
-  zeigen();
-})();
-
 // Anfrageformular: prüft die Felder, rechnet den Preis aus und schickt die Anfrage an anfrage.php.
 (() => {
   const form = document.querySelector('[data-anfrage]');
