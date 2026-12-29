@@ -138,14 +138,9 @@ thead th { font-weight: 400; color: var(--color-ink-2); }
 .raeume .foto { aspect-ratio: 4 / 3; }
 
 /* Preis */
-.preis { background: var(--color-gelb); padding-block: var(--space-3xl); }
+.preis { background: var(--color-gelb); padding-block: var(--space-2xl); }
 .preis__raster { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
-.preis p { margin-top: var(--space-lg); }
-.preis table { font-size: var(--text-lg); }
-.preis th, .preis td { border-color: var(--color-ink); }
-.preis thead th { color: inherit; }
-.preis tr > :last-child { padding-right: 0; text-align: right; }
-.preis td:last-child { font-weight: 750; white-space: nowrap; }
+.preis p { font-size: var(--text-lg); }
 
 /* Insel */
 .insel { position: relative; padding-bottom: var(--space-3xl); }
@@ -265,7 +260,6 @@ details p { padding-bottom: var(--space-lg); }
   .tafel tr { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
   .tafel th, .tafel td { padding: 0; border: 0; }
   .tafel caption { display: block; }
-  .preis tr > :nth-child(2) { display: none; }
 }
 @media (max-width: 22rem) {
   .kopf__telefon { margin-left: 0; }
